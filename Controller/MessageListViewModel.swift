@@ -427,16 +427,17 @@ class MessageListViewModel: ViewModel, ViewModelType {
             }
             let messageIds = Array(messages.map(\.id))
 
-            Task {
+            Task { @MainActor [weak self] in
+                guard let self else { return }
                 do {
                     try await MessageDeletionCoordinator.delete(ids: messageIds)
                 } catch {
                     self.errorAlert.accept(error.localizedDescription)
                 }
+                // 删除提交后，基于最新数据库数据重建列表快照
+                self.page = 0
+                messagesRelay.accept([MessageSection(header: "model", messages: self.getNextPage())])
             }
-            
-            self.page = 0
-            messagesRelay.accept([MessageSection(header: "model", messages: self.getNextPage())])
             
         }).disposed(by: rx.disposeBag)
         
