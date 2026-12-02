@@ -49,18 +49,21 @@ struct ServerView: View {
                     }
                 }
                 .disabled(!hasKey || model.servers.isSending)
-
-                if let result = model.servers.testResult {
-                    switch result {
-                    case .sent:
-                        Text("testPushSent")
-                            .font(.caption2)
-                            .foregroundStyle(.green)
-                    case .failed(let message):
-                        Text(verbatim: message)
-                            .font(.caption2)
-                            .foregroundStyle(.red)
-                    }
+                .alert(
+                    {
+                        switch model.servers.testResult {
+                        case .some(.sent), .none:
+                            return Text("testPushSent")
+                        case .some(.failed(let message)):
+                            return Text(verbatim: message)
+                        }
+                    }(),
+                    isPresented: Binding(
+                        get: { model.servers.testResult != nil },
+                        set: { if !$0 { model.servers.resetTestResult() } }
+                    )
+                ) {
+                    Button("confirm", role: .cancel) {}
                 }
 
                 if let server {
@@ -80,7 +83,7 @@ struct ServerView: View {
                 NavigationLink {
                     EncryptionView()
                 } label: {
-                    Label("encryptionSettings", systemImage: "key.fill")
+                    Label("encryptionSettings", systemImage: "key")
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
                 }
