@@ -3404,6 +3404,24 @@
             "value" : "Open the Watch app on your iPhone to enable notifications"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri l’app Watch sul tuo iPhone per attivare le notifiche"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知を有効にするには、iPhone の Watch アプリを開いてください"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildirimleri etkinleştirmek için iPhone'unuzdaki Watch uygulamasını açın"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
