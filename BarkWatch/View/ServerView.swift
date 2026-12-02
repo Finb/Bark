@@ -66,11 +66,17 @@ struct ServerView: View {
                 Button {
                     if let server { model.servers.copyToIPhone(server: server) }
                 } label: {
-                    Label("copyToIPhone", systemImage: "doc.on.doc")
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
+                    HStack(spacing: 4) {
+                        Label("copyToIPhone", systemImage: "doc.on.doc")
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                        Spacer(minLength: 0)
+                        if model.servers.isCopyingToIPhone {
+                            ProgressView()
+                        }
+                    }
                 }
-                .disabled(!hasKey)
+                .disabled(!hasKey || model.servers.isCopyingToIPhone)
             }
 
             Section {
