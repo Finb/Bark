@@ -63,20 +63,9 @@ struct ServerView: View {
                     }
                 }
 
-                Button {
-                    if let server { model.servers.copyToIPhone(server: server) }
-                } label: {
-                    HStack(spacing: 4) {
-                        Label("copyToIPhone", systemImage: "doc.on.doc")
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                        Spacer(minLength: 0)
-                        if model.servers.isCopyingToIPhone {
-                            ProgressView()
-                        }
-                    }
+                if let server {
+                    CopyToIPhoneButton(server: server)
                 }
-                .disabled(!hasKey || model.servers.isCopyingToIPhone)
             }
 
             Section {
@@ -100,15 +89,6 @@ struct ServerView: View {
         .onAppear {
             model.servers.reload()
             model.servers.resetTestResult()
-        }
-        .alert(
-            model.servers.copyToIPhoneSucceeded == true ? "copyToIPhoneSent" : "syncFromIPhoneFailed",
-            isPresented: Binding(
-                get: { model.servers.copyToIPhoneSucceeded != nil },
-                set: { if !$0 { model.servers.copyToIPhoneSucceeded = nil } }
-            )
-        ) {
-            Button("confirm", role: .cancel) {}
         }
     }
 

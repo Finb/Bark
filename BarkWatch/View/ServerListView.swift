@@ -21,10 +21,11 @@ struct ServerListView: View {
                                     .foregroundStyle(.tint)
                             }
                         }
-                        Text(verbatim: server.cleanAddress)
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
+                        Text(verbatim: server.key.isEmpty ? "deviceNotRegistered".localized : server.key)
+                            .font(.system(.caption2, design: .monospaced))
+                            .foregroundStyle(server.key.isEmpty ? .secondary : .primary)
                             .lineLimit(1)
+                            .minimumScaleFactor(0.7)
                     }
                 }
             }
@@ -94,6 +95,10 @@ private struct ServerDetailView: View {
                 Text(verbatim: server.key.isEmpty ? "deviceNotRegistered".localized : server.key)
                     .font(.system(.caption, design: .monospaced))
                     .foregroundStyle(server.key.isEmpty ? .secondary : .primary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+
+                CopyToIPhoneButton(server: server)
             }
 
             if !isCurrent {

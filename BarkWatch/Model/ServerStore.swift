@@ -19,7 +19,6 @@ final class ServerStore {
     private(set) var isCopyingToIPhone = false
     private(set) var testResult: TestResult?
     private(set) var isSyncingServers = false
-    var copyToIPhoneSucceeded: Bool?
     var syncServersFailed = false
 
     init() {
@@ -119,13 +118,13 @@ final class ServerStore {
         testResult = nil
     }
 
-    func copyToIPhone(server: Server) {
+    func copyToIPhone(server: Server, completion: @escaping (Bool) -> Void) {
         guard !isCopyingToIPhone else { return }
         isCopyingToIPhone = true
         PhoneSyncManager.shared.copyAddressAndKeyToPhone(server.addressAndKey) { [weak self] success in
             Task { @MainActor in
                 self?.isCopyingToIPhone = false
-                self?.copyToIPhoneSucceeded = success
+                completion(success)
             }
         }
     }
