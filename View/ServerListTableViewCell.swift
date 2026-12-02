@@ -71,10 +71,10 @@ class ServerListTableViewCell: BaseTableViewCell<ServerListTableViewCellViewMode
         self.selectionStyle = .none
         self.backgroundColor = BKColor.background.primary
 
-        addSubview(backgroundPanel)
-        addSubview(stateImageView)
-        addSubview(addressLabel)
-        addSubview(keyLabel)
+        contentView.addSubview(backgroundPanel)
+        contentView.addSubview(stateImageView)
+        contentView.addSubview(addressLabel)
+        contentView.addSubview(keyLabel)
 
         backgroundPanel.snp.makeConstraints { make in
             make.left.equalToSuperview().offset(18)

@@ -60,7 +60,8 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
 
         self.view.addSubview(scrollView)
         scrollView.snp.makeConstraints { make in
-            make.edges.equalToSuperview()
+            make.top.bottom.equalToSuperview()
+            make.left.right.equalTo(self.view.safeAreaLayoutGuide)
         }
 
         func getTitleLabel(title: String) -> UILabel {
