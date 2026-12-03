@@ -111,10 +111,8 @@ struct HistoryView: View {
 
         return VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 4) {
-                if model.messages.filter == .all, !message.group.isEmpty {
-                    Text(verbatim: message.group)
-                        .lineLimit(1)
-                }
+                Text(verbatim: message.group.isEmpty ? "default".localized : message.group)
+                    .lineLimit(1)
                 Spacer(minLength: 0)
                 Text(message.createDate, style: .relative)
             }
@@ -223,12 +221,6 @@ private struct MessageDetailView: View {
                 }
                 .font(.caption2)
                 .foregroundStyle(.secondary)
-
-                if !message.group.isEmpty {
-                    Label(message.group, systemImage: "folder")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
 
                 if let renderedMarkdown {
                     Text(renderedMarkdown)
