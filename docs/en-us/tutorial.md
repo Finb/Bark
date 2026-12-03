@@ -57,6 +57,22 @@ curl -X "POST" "https://api.day.app/push" \
 }'
 ```
 
+## Request Parameters
+All supported parameters, their values and detailed descriptions are on the [Parameters](/en-us/params) page.
+
+## Apple Watch
+You can choose to send a push notification to iPhone or Apple Watch individually, or to both iPhone and Apple Watch simultaneously.  
+When sending to both iPhone and Apple Watch at the same time, the system will automatically merge identical push notifications.
+```sh
+curl -X "POST" "https://api.day.app/push" \
+     -H 'Content-Type: application/json; charset=utf-8' \
+     -d '{
+  "body": "Test Body",
+  "title": "Test Title",
+  "device_keys": ["iphone_key", "watch_key"]
+}'
+```
+
 #### MCP
 VS Code:  
 ```js
@@ -87,9 +103,8 @@ or
 ```  
 > Note: Replace {key} in the URL with your own key.
 
-
-## Request Parameters
-All supported parameters, their values and detailed descriptions are on the [Parameters](/en-us/params) page.
+## Shortcuts
+Bark supports sending notifications directly via Shortcuts.
 
 ## Applications and Plugins Supporting Bark
 * [SmsForwarder](https://github.com/pppscn/SmsForwarder) Monitors SMS, calls, and app notifications on Android devices and forwards them to Bark based on rules.
@@ -98,6 +113,3 @@ All supported parameters, their values and detailed descriptions are on the [Par
 * [Apprise](https://github.com/caronc/apprise) Sends notifications to almost all platforms and supports Bark.
 * [Browser Extension](https://github.com/ij369/bark-sender) Sends webpage content to your phone.
 * [RevenueBell](https://github.com/woxiqingxian/RevenueBell) A tool for indie developers that pushes Apple subscription, renewal, and purchase revenue events to your phone via Bark.
-
-## Shortcuts
-Bark supports sending notifications directly via Shortcuts.
