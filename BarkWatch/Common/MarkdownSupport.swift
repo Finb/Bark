@@ -3,7 +3,7 @@ import SwiftUI
 import UIKit
 
 enum WatchNotificationCategory {
-    static let markdown = "myNotificationCategory"
+    static let markdown = "bark.watch.markdown"
 }
 
 /// MarkdownParser 的默认配色来自 iPhone 的资源目录，watch 包内没有这些颜色资源，
