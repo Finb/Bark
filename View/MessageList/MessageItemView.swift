@@ -90,6 +90,10 @@ class MessageItemView: UIView {
     
     var tapAction: ((_ message: MessageItemModel, _ sourceView: MessageItemView) -> Void)?
     
+    var shareAction: ((_ items: [Any], _ sourceView: MessageItemView) -> Void)?
+
+    private var imageLoadID = UUID()
+
     static var imageCache: ImageCache?
     static var imageCacheCreatedTime: Date?
     /// 用于查找通知扩展缓存的图片
@@ -126,6 +130,7 @@ class MessageItemView: UIView {
         }
         
         panel.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tap)))
+        panel.addInteraction(UIContextMenuInteraction(delegate: self))
     }
 
     @available(*, unavailable)
@@ -179,6 +184,12 @@ extension MessageItemView {
     }
 
     func setMessage(message: MessageItemModel) {
+        // Reused rows must never offer the previous message's image for copying/sharing.
+        let loadID = UUID()
+        imageLoadID = loadID
+        imageView.kf.cancelDownloadTask()
+        imageView.removeImageViewer()
+        imageView.image = nil
         self.bodyLabel.attributedText = message.attributedText
         self.accessibilityLabel = message.attributedText?.string
         self.dateLabel.text = message.dateText
@@ -186,12 +197,10 @@ extension MessageItemView {
             imageView.isHidden = false
             // 图片未缓存时，使用的默认尺寸
             remakeImageViewConstraints(width: 200, height: 100)
-            // 移除图片查看器
-            imageView.removeImageViewer()
             
             // loadDiskFileSynchronously
-            imageView.kf.setImage(with: URL(string: image), options: [.targetCache(getImageCache(date: message.createDate ?? Date())), .keepCurrentImageWhileLoading, .loadDiskFileSynchronously]) { [weak self] result in
-                guard let self else { return }
+            imageView.kf.setImage(with: URL(string: image), options: [.targetCache(getImageCache(date: message.createDate ?? Date())), .loadDiskFileSynchronously]) { [weak self] result in
+                guard let self, self.imageLoadID == loadID else { return }
                 guard let image = try? result.get().image else {
                     self.imageView.image = nil
                     return
@@ -279,5 +288,51 @@ extension UIImageView {
         if let _tapRecognizer {
             self.removeGestureRecognizer(_tapRecognizer)
         }
+    }
+}
+
+extension MessageItemView: UIContextMenuInteractionDelegate {
+    func contextMenuInteraction(_ interaction: UIContextMenuInteraction,
+                                configurationForMenuAtLocation location: CGPoint) -> UIContextMenuConfiguration? {
+        guard let menu = makeContextMenu() else { return nil }
+        return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { _ in menu }
+    }
+
+    func makeContextMenu() -> UIMenu? {
+        guard let message else { return nil }
+        // Snapshot the selected message: a list refresh may reuse this view while the menu is open.
+        let text = message.attributedText?.string ?? ""
+        let image = message.image == nil ? nil : imageView.image
+        let imagePending = message.image != nil && image == nil
+        var actions = [UIAction]()
+        if !text.isEmpty {
+            actions.append(UIAction(title: "copyMessageText".localized, image: UIImage(systemName: "doc.on.doc"),
+                                    identifier: UIAction.Identifier("copyMessageText")) { _ in
+                UIPasteboard.general.string = text
+                SVProgressHUD.showSuccess(withStatus: "Copy".localized)
+            })
+        }
+        if message.image != nil {
+            actions.append(UIAction(title: "copyMessageImage".localized, image: UIImage(systemName: "photo.on.rectangle"),
+                                    identifier: UIAction.Identifier("copyMessageImage"),
+                                    attributes: imagePending ? .disabled : []) { _ in
+                guard let image else { return }
+                // One image-only item works in apps that otherwise choose the text item.
+                UIPasteboard.general.image = image
+                SVProgressHUD.showSuccess(withStatus: "Copy".localized)
+            })
+        }
+        var items = [Any]()
+        if !text.isEmpty { items.append(text) }
+        if let image { items.append(image) }
+        if !items.isEmpty || imagePending {
+            actions.append(UIAction(title: "shareMessage".localized, image: UIImage(systemName: "square.and.arrow.up"),
+                                    identifier: UIAction.Identifier("shareMessage"),
+                                    attributes: imagePending || shareAction == nil ? .disabled : []) { [weak self] _ in
+                guard let self else { return }
+                self.shareAction?(items, self)
+            })
+        }
+        return actions.isEmpty ? nil : UIMenu(children: actions)
     }
 }
