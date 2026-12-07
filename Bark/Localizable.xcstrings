@@ -5008,31 +5008,31 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Upload Sound"
+            "value" : "Import Sound"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Carica suono"
+            "value" : "Importa suono"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "サウンドをアップロード"
+            "value" : "サウンドを読み込む"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ses yükle"
+            "value" : "Ses içe aktar"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "上传铃声"
+            "value" : "导入铃声"
           }
         }
       }
@@ -5043,31 +5043,31 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uploaded sounds can't be longer than 30 seconds."
+            "value" : "Imported sounds can't be longer than 30 seconds."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I suoni caricati non possono durare più di 30 secondi."
+            "value" : "I suoni importati non possono durare più di 30 secondi."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アップロードするサウンドは30秒以内にしてください。"
+            "value" : "読み込むサウンドは30秒以内にしてください。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yüklenen sesler 30 saniyeden uzun olamaz."
+            "value" : "İçe aktarılan sesler 30 saniyeden uzun olamaz."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "上传的铃声时长不能超过 30 秒"
+            "value" : "导入的铃声时长不能超过 30 秒"
           }
         }
       }
