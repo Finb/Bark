@@ -4408,6 +4408,41 @@
         }
       }
     },
+    "soundImportFailed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to convert the sound file"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile convertire il file audio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サウンドファイルを変換できませんでした"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ses dosyası dönüştürülemedi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "铃声转换失败"
+          }
+        }
+      }
+    },
     "sourceCode" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5008,66 +5043,31 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Please convert the sound file to caf format, and make sure it's no longer than 30 seconds."
+            "value" : "Uploaded sounds can't be longer than 30 seconds."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Converti il file audio in formato caf e assicurati che non superi i 30 secondi."
+            "value" : "I suoni caricati non possono durare più di 30 secondi."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "サウンドファイルをcaf形式に変換し、30秒以内であることを確認してください。"
+            "value" : "アップロードするサウンドは30秒以内にしてください。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "lütfen ses dosyasını TOC AF formatına dönüştürün ve SU GYO'ları 30 saniyeden uzun olmayacak şekilde işaretleyin."
+            "value" : "Yüklenen sesler 30 saniyeden uzun olamaz."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请先将铃声转换成 caf 格式，时长不超过 30 秒。"
-          }
-        }
-      }
-    },
-    "uploadSoundNoticeHighlightText" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "convert the sound file to caf format"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "converti il file audio in formato caf"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サウンドファイルをcaf形式に変換"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ses dosyasını TOC AF formatına dönüştürün"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "转换成 caf 格式"
+            "value" : "上传的铃声时长不能超过 30 秒"
           }
         }
       }

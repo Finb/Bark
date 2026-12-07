@@ -6,6 +6,7 @@
 //  Copyright © 2020 Fin. All rights reserved.
 //
 
+import AVFAudio
 import AVKit
 import Material
 import UIKit
@@ -164,22 +165,10 @@ extension SoundsViewController: UITableViewDelegate {
         }
         let view = UIView()
 
-        let fullText = "uploadSoundNoticeFullText".localized
-        let highlightText = "uploadSoundNoticeHighlightText".localized
-        let attrStr = NSMutableAttributedString(
-            string: fullText,
-            attributes: [
-                NSAttributedString.Key.foregroundColor: BKColor.grey.darken3,
-                NSAttributedString.Key.font: UIFont.preferredFont(ofSize: 14)
-            ]
-        )
-        attrStr.setAttributes([
-            NSAttributedString.Key.foregroundColor: BKColor.lightBlue.darken3,
-            NSAttributedString.Key.font: UIFont.preferredFont(ofSize: 14)
-        ], range: (fullText as NSString).range(of: highlightText))
-        
         let label = UILabel()
-        label.attributedText = attrStr
+        label.text = "uploadSoundNoticeFullText".localized
+        label.font = UIFont.preferredFont(ofSize: 14)
+        label.textColor = BKColor.grey.darken3
         label.numberOfLines = 0
         view.addSubview(label)
         label.snp.makeConstraints { make in
@@ -187,19 +176,13 @@ extension SoundsViewController: UITableViewDelegate {
             make.right.equalTo(-12)
             make.top.equalTo(12)
         }
-        
-        label.isUserInteractionEnabled = true
-        label.addGestureRecognizer(UITapGestureRecognizer())
-        label.gestureRecognizers?.first?.rx.event.subscribe(onNext: { _ in
-            UIApplication.shared.open(URL(string: "https://convertio.co/mp3-caf/")!)
-        }).disposed(by: label.rx.disposeBag)
-        
+
         return view
     }
 }
 
 extension SoundsViewController: UIDocumentPickerDelegate {
-    /// 选择 caf 文件
+    /// 选择铃声文件
     func pickerSoundFile() {
         if #available(iOS 14.0, *) {
             /// 直接修改文件扩展为 .audio iOS 支持的音频格式
@@ -215,65 +198,55 @@ extension SoundsViewController: UIDocumentPickerDelegate {
     
     // 文件选择完成回调
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        guard let url = urls.first else { return }
-        let canAccessingResource = url.startAccessingSecurityScopedResource()
-        guard canAccessingResource else { return }
-        
+        guard let url = urls.first, url.startAccessingSecurityScopedResource() else { return }
+        defer { url.stopAccessingSecurityScopedResource() }
+
         let fileCoordinator = NSFileCoordinator()
-        let err = NSErrorPointer(nilLiteral: ())
-        fileCoordinator.coordinate(readingItemAt: url, error: err) { url in
-            // 检查文件扩展名是否为 caf
+        fileCoordinator.coordinate(readingItemAt: url, error: nil) { url in
+            // caf 文件直接导入，其他格式先转换为 caf
             if url.pathExtension.lowercased() == "caf" {
-                // 如果是 caf 文件，直接导入
                 self.importSoundActionRelay.accept(url)
+            } else if let cafURL = self.convertAudioToCAF(inputURL: url) {
+                self.importSoundActionRelay.accept(cafURL)
             } else {
-                // 如果不是 caf 文件，先转换为 caf 格式
-                convertAudioToCAF(inputURL: url) { url in
-                    if let url {
-                        // 转换成功后导入
-                        self.importSoundActionRelay.accept(url)
-                    }
-                }
+                self.navigationController?.showSnackbar(text: "soundImportFailed".localized)
             }
         }
-        url.stopAccessingSecurityScopedResource()
     }
-    
-    /// 将音频文件转换为 CAF 格式
-    /// - Parameters:
-    ///   - inputURL: 输入音频文件的 URL
-    ///   - completion: 转换完成后的回调，返回转换后的 CAF 文件 URL，如果转换失败则返回 nil
-    func convertAudioToCAF(inputURL: URL, completion: @escaping (URL?) -> Void) {
-        let fileName = inputURL.deletingPathExtension().lastPathComponent
-        let outputURL = FileManager.default.temporaryDirectory.appendingPathComponent("\(fileName).caf")
 
+    /// 将音频文件转换为 16bit PCM CAF 格式，最长保留 29.9 秒
+    /// - Parameter inputURL: 输入音频文件的 URL
+    /// - Returns: 转换后的 CAF 文件 URL，如果转换失败则返回 nil
+    func convertAudioToCAF(inputURL: URL) -> URL? {
         do {
-            if FileManager.default.fileExists(atPath: outputURL.path) {
-                try FileManager.default.removeItem(at: outputURL)
+            let inputFile = try AVAudioFile(forReading: inputURL)
+            let format = inputFile.processingFormat
+            let frameCount = AVAudioFrameCount(min(inputFile.length, AVAudioFramePosition(29.9 * format.sampleRate)))
+            guard frameCount > 0,
+                  let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount)
+            else {
+                return nil
             }
+            try inputFile.read(into: buffer)
 
-            let asset = AVAsset(url: inputURL)
-            guard let exportSession = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetPassthrough) else {
-                completion(nil)
-                return
-            }
+            let outputURL = FileManager.default.temporaryDirectory
+                .appendingPathComponent(inputURL.deletingPathExtension().lastPathComponent)
+                .appendingPathExtension("caf")
+            try? FileManager.default.removeItem(at: outputURL)
 
-            let maxDuration = CMTime(seconds: 29.9, preferredTimescale: 600)
-            if asset.duration > maxDuration {
-                exportSession.timeRange = CMTimeRange(start: .zero, duration: maxDuration)
-            }
-
-            exportSession.outputFileType = .caf
-            exportSession.outputURL = outputURL
-
-            exportSession.exportAsynchronously {
-                DispatchQueue.main.async {
-                    completion(exportSession.status == .completed ? outputURL : nil)
-                }
-            }
-
+            let outputFile = try AVAudioFile(forWriting: outputURL, settings: [
+                AVFormatIDKey: kAudioFormatLinearPCM,
+                AVSampleRateKey: format.sampleRate,
+                AVNumberOfChannelsKey: format.channelCount,
+                AVLinearPCMBitDepthKey: 16,
+                AVLinearPCMIsFloatKey: false,
+                AVLinearPCMIsBigEndianKey: false,
+                AVLinearPCMIsNonInterleaved: false,
+            ])
+            try outputFile.write(from: buffer)
+            return outputURL
         } catch {
-            completion(nil)
+            return nil
         }
     }
 }
