@@ -29,6 +29,10 @@ class MessageTableViewCell: UITableViewCell {
         }
     }
 
+    var shareAction: ((_ items: [Any], _ sourceView: MessageItemView) -> Void)? {
+        didSet { messageView.shareAction = shareAction }
+    }
+
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         self.selectionStyle = .none
@@ -146,6 +150,8 @@ class MessageGroupTableViewCell: UITableViewCell {
     
     var tapAction: ((_ message: MessageItemModel, _ sourceView: MessageItemView) -> Void)? = nil
 
+    var shareAction: ((_ items: [Any], _ sourceView: MessageItemView) -> Void)?
+
     /// 查看群组所有消息
     var showGroupMessageAction: ((_ group: String?) -> Void)? = nil
     
@@ -182,6 +188,9 @@ class MessageGroupTableViewCell: UITableViewCell {
         }).disposed(by: self.rx.disposeBag)
        
         for view in messageViews {
+            view.shareAction = { [weak self] items, sourceView in
+                self?.shareAction?(items, sourceView)
+            }
             view.tapAction = { [weak self] message, sourceView in
                 self?.tapAction?(message, sourceView)
             }

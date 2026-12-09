@@ -177,6 +177,9 @@ class MessageListViewController: BaseViewController<MessageListViewModel> {
                 guard let cell = tableView.dequeueReusableCell(withIdentifier: "\(MessageTableViewCell.self)") as? MessageTableViewCell else {
                     return UITableViewCell()
                 }
+                cell.shareAction = { [weak self] items, sourceView in
+                    self?.shareMessage(items: items, sourceView: sourceView)
+                }
                 cell.tapAction = { [weak self, weak cell] message, sourceView in
                     guard let self, let cell else { return }
                     self.alertMessage(message: message, sourceView: sourceView, sourceCell: cell)
@@ -206,6 +209,9 @@ class MessageListViewController: BaseViewController<MessageListViewModel> {
                 cell.clearAction = { [weak self, weak cell] in
                     guard let self, let cell, let indexPath = self.tableView.indexPath(for: cell) else { return }
                     self.tableView.dataSource?.tableView?(self.tableView, commit: .delete, forRowAt: indexPath)
+                }
+                cell.shareAction = { [weak self] items, sourceView in
+                    self?.shareMessage(items: items, sourceView: sourceView)
                 }
                 cell.tapAction = { [weak self, weak cell] message, sourceView in
                     guard let self, let cell else { return }
@@ -339,6 +345,14 @@ class MessageListViewController: BaseViewController<MessageListViewModel> {
         self.navigationController?.present(alertController, animated: true, completion: nil)
     }
     
+    private func shareMessage(items: [Any], sourceView: MessageItemView) {
+        let controller = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        // An anchor is required for the iPad share-sheet popover.
+        controller.popoverPresentationController?.sourceView = sourceView
+        controller.popoverPresentationController?.sourceRect = sourceView.bounds
+        present(controller, animated: true)
+    }
+
     private func alertMessage(message: MessageItemModel, sourceView: MessageItemView, sourceCell: UITableViewCell) {
         let alertController = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
         
