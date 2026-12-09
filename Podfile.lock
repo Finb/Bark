@@ -1,30 +1,30 @@
 PODS:
-  - Alamofire (5.10.2)
-  - CryptoSwift (1.8.4)
+  - Alamofire (5.12.2)
+  - CryptoSwift (1.10.0)
   - DefaultsKit (0.3.2)
   - Differentiator (5.0.0)
   - DropDown (2.3.13)
   - ImageViewer.swift (3.0)
-  - IQKeyboardCore (1.0.8)
-  - IQKeyboardManagerSwift/Core (8.0.1):
+  - IQKeyboardCore (1.0.9)
+  - IQKeyboardManagerSwift/Core (8.0.3):
     - IQKeyboardNotification
     - IQTextInputViewNotification
-  - IQKeyboardManagerSwift/IQKeyboardToolbarManager (8.0.1):
+  - IQKeyboardManagerSwift/IQKeyboardToolbarManager (8.0.3):
     - IQKeyboardManagerSwift/Core
     - IQKeyboardToolbarManager
-  - IQKeyboardNotification (1.0.6)
-  - IQKeyboardToolbar (1.1.3):
-    - IQKeyboardToolbar/Core (= 1.1.3)
-  - IQKeyboardToolbar/Core (1.1.3):
+  - IQKeyboardNotification (1.0.7)
+  - IQKeyboardToolbar (1.1.5):
+    - IQKeyboardToolbar/Core (= 1.1.5)
+  - IQKeyboardToolbar/Core (1.1.5):
     - IQKeyboardCore
     - IQKeyboardToolbar/Placeholderable
-  - IQKeyboardToolbar/Placeholderable (1.1.3)
-  - IQKeyboardToolbarManager (1.1.4):
+  - IQKeyboardToolbar/Placeholderable (1.1.5)
+  - IQKeyboardToolbarManager (1.1.6):
     - IQKeyboardToolbar
     - IQTextInputViewNotification
   - IQTextInputViewNotification (1.0.9):
     - IQKeyboardCore
-  - Kingfisher (8.6.1)
+  - Kingfisher (8.16.0)
   - Material (3.1.8):
     - Material/Core (= 3.1.8)
   - Material/Core (3.1.8):
@@ -42,11 +42,11 @@ PODS:
   - "NSObject+Rx (5.2.2)":
     - RxSwift (~> 6.2)
   - ObjectMapper (4.4.2)
-  - Realm (20.0.3):
-    - Realm/Headers (= 20.0.3)
-  - Realm/Headers (20.0.3)
-  - RealmSwift (20.0.3):
-    - Realm (= 20.0.3)
+  - Realm (20.0.6):
+    - Realm/Headers (= 20.0.6)
+  - Realm/Headers (20.0.6)
+  - RealmSwift (20.0.6):
+    - Realm (= 20.0.6)
   - RxCocoa (6.9.0):
     - RxRelay (= 6.9.0)
     - RxSwift (= 6.9.0)
@@ -137,19 +137,19 @@ CHECKOUT OPTIONS:
     :git: https://github.com/Finb/QRScanner
 
 SPEC CHECKSUMS:
-  Alamofire: 7193b3b92c74a07f85569e1a6c4f4237291e7496
-  CryptoSwift: e64e11850ede528a02a0f3e768cec8e9d92ecb90
+  Alamofire: c5f37d8f438dc1d7fd3ff767f2f80fd01ca381d7
+  CryptoSwift: e2e7776512f250e66205955da748e7a4e4abffe0
   DefaultsKit: ff9b29089d6fc08651b81be2d2387bee6eb98b75
   Differentiator: e8497ceab83c1b10ca233716d547b9af21b9344d
   DropDown: 8a2116376c1981888557f72ec2ffc9a5e0e456ec
   ImageViewer.swift: ec700f792d82cfd8fbdb27985992b2f4cc254cb7
-  IQKeyboardCore: 8652977ec919cf5351aa2977fedd1a6546476fbc
-  IQKeyboardManagerSwift: 835fc9c6e4732398113406d84900ad2e8f141218
-  IQKeyboardNotification: eb4910401f5a0e68f97e71c62f8a0c5b7e9d535c
-  IQKeyboardToolbar: 9fe900f8e7def414be4025af0ca098df764d4fe3
-  IQKeyboardToolbarManager: c8a575e8b5fffe5873d0e75312244498a0759473
+  IQKeyboardCore: 250a88dfc713b2ecbe1dce250811d054fc016959
+  IQKeyboardManagerSwift: 7f6a9a1e2285732d3ff5f485ff921215253ea77e
+  IQKeyboardNotification: 3b9bc812a5af2cf97df08a363d9daa9fc0dc1848
+  IQKeyboardToolbar: b0f26e43b9e806e961fde2344fe379ae193236b9
+  IQKeyboardToolbarManager: 242e858cc74e06e00aa989bea1355b24d4397854
   IQTextInputViewNotification: 3b9fb27a16e7ee8958cc9092cfb07a1a9e1fd559
-  Kingfisher: 7ac7a7288653787a54206b11a3c74f49ab650f1f
+  Kingfisher: b329a33a08cbdc616d53629d08b4eef8eacd865a
   Material: a2a3f400a3b549d53ef89e56c58c4535b29db387
   MercariQRScanner: cd024685242f78fe40879cca9734bb7bb2fceb93
   MJRefresh: ff9e531227924c84ce459338414550a05d2aea78
@@ -157,8 +157,8 @@ SPEC CHECKSUMS:
   Moya: 138f0573e53411fb3dc17016add0b748dfbd78ee
   "NSObject+Rx": 61cf1f7306a73dcef8b36649198af0813ec18dfd
   ObjectMapper: e6e4d91ff7f2861df7aecc536c92d8363f4c9677
-  Realm: 853e5089d6042dff807bda000277eadfe2da93d2
-  RealmSwift: f33c19577cefcbf681345d721fcbc7b42be4c949
+  Realm: e63b3586386f7ab655dc890a9d0878870ebb1837
+  RealmSwift: 7955ebe63fa6e46cdaea394fa17758d1028dd594
   RxCocoa: ac16414696ae706516be3e1ab00fcce5bdc9be8a
   RxDataSources: aa47cc1ed6c500fa0dfecac5c979b723542d79cf
   RxGesture: f3efb47ed2d26a8082f7b660d4a59970e275a7f8

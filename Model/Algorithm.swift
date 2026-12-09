@@ -121,7 +121,7 @@ struct AESCryptoModel {
         }
         let decryptedBytes: [UInt8]
         do {
-            decryptedBytes = try aes.decrypt(data.bytes)
+            decryptedBytes = try aes.decrypt(data.byteArray)
         } catch let gcmError as GCM.Error {
             switch gcmError {
             case .fail:
