@@ -6,7 +6,9 @@
 //
 
 import Foundation
+#if canImport(RealmSwift)
 import RealmSwift
+#endif
 #if canImport(WidgetKit)
 import WidgetKit
 #endif
@@ -33,6 +35,7 @@ final class WidgetHistorySnapshotStore {
     }
     private init() {}
 
+#if canImport(RealmSwift)
     func refreshFromRealmAsync(limit: Int = WidgetHistoryConstants.snapshotRetentionLimit) async {
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             accessQueue.async {
@@ -45,6 +48,7 @@ final class WidgetHistorySnapshotStore {
             }
         }
     }
+#endif
 
     func prependMessage(_ message: WidgetHistoryMessage, limit: Int = WidgetHistoryConstants.snapshotRetentionLimit) async {
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in

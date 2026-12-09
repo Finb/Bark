@@ -54,9 +54,6 @@ PODS:
     - Differentiator (~> 5.0)
     - RxCocoa (~> 6.0)
     - RxSwift (~> 6.0)
-  - RxGesture (4.0.4):
-    - RxCocoa (~> 6.0)
-    - RxSwift (~> 6.0)
   - RxRelay (6.9.0):
     - RxSwift (= 6.9.0)
   - RxSwift (6.9.0)
@@ -83,7 +80,6 @@ DEPENDENCIES:
   - RealmSwift
   - RxCocoa
   - RxDataSources
-  - RxGesture
   - RxSwift
   - SnapKit
   - SVProgressHUD
@@ -114,7 +110,6 @@ SPEC REPOS:
     - RealmSwift
     - RxCocoa
     - RxDataSources
-    - RxGesture
     - RxRelay
     - RxSwift
     - SnapKit
@@ -161,7 +156,6 @@ SPEC CHECKSUMS:
   RealmSwift: 7955ebe63fa6e46cdaea394fa17758d1028dd594
   RxCocoa: ac16414696ae706516be3e1ab00fcce5bdc9be8a
   RxDataSources: aa47cc1ed6c500fa0dfecac5c979b723542d79cf
-  RxGesture: f3efb47ed2d26a8082f7b660d4a59970e275a7f8
   RxRelay: 6b0c930e5cef57d5fe2032571e5e65b78e3cbdb1
   RxSwift: 31649ace6aceeb422e16ff71c60804f9c3281ed9
   SnapKit: d612e99e678a2d3b95bf60b0705ed0a35c03484a
@@ -169,6 +163,6 @@ SPEC CHECKSUMS:
   SwiftyJSON: f5b1bf1cd8dd53cd25887ac0eabcfd92301c6a5a
   SwiftyStoreKit: 6b9c08810269f030586dac1fae8e75871a82e84a
 
-PODFILE CHECKSUM: 7bc8435580fcb800bf0a4b6f3345f1393a161e39
+PODFILE CHECKSUM: 2dfc085ab92b98eca3e491ec46182579dc48debd
 
 COCOAPODS: 1.17.0

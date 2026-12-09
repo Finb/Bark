@@ -6,7 +6,7 @@
 //  Copyright © 2024 Fin. All rights reserved.
 //
 
-import Foundation
+import UIKit
 
 class AutoCopyProcessor: NotificationContentProcessor {
     func process(identifier: String, content bestAttemptContent: UNMutableNotificationContent) async throws -> UNMutableNotificationContent {

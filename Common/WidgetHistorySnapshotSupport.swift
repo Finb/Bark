@@ -6,7 +6,9 @@
 //
 
 import Foundation
+#if canImport(RealmSwift)
 import RealmSwift
+#endif
 
 extension WidgetHistoryMessage {
     init(id: String,
@@ -37,6 +39,7 @@ extension WidgetHistoryMessage {
                   createDate: createDate)
     }
 
+#if canImport(RealmSwift)
     init(message: Message) {
         self.init(id: message.id,
                   group: message.group,
@@ -47,8 +50,10 @@ extension WidgetHistoryMessage {
                   image: message.image,
                   createDate: message.createDate ?? Date())
     }
+#endif
 }
 
+#if canImport(RealmSwift)
 extension Realm {
     func widgetSnapshotItems(limit: Int = WidgetHistoryConstants.snapshotRetentionLimit) -> [WidgetHistoryMessage] {
         let now = Date()
@@ -59,3 +64,4 @@ extension Realm {
             .map { WidgetHistoryMessage(message: $0) }
     }
 }
+#endif

@@ -19,7 +19,6 @@ def pods
     
     pod 'RxSwift'
     pod 'RxCocoa'
-    pod 'RxGesture'
     pod 'RxDataSources'
     pod 'NSObject+Rx'
     
@@ -43,7 +42,6 @@ end
 
 
 target 'NotificationServiceExtension' do
-    pod 'RealmSwift'
     pod 'Kingfisher'
     pod 'CryptoSwift'
     pod 'SwiftyJSON'
