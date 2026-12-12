@@ -24,6 +24,7 @@ class MessageItemModel {
     var dateText: String?
     
     var image: String?
+    var copy: String?
     
     var createDate: Date?
     var expireDate: Date?
@@ -108,6 +109,7 @@ class MessageItemModel {
         self.createDate = message.createDate
         self.expireDate = message.expireDate
         self.image = message.image
+        self.copy = message.copy
         defer {
             self.dateStyle = .relative
         }
