@@ -345,15 +345,18 @@ class MessageListViewController: BaseViewController<MessageListViewModel> {
         // 复制
         alertController.addAction(UIAlertAction(title: "Copy2".localized, style: .default, handler: { [weak self]
             (_: UIAlertAction) in
+                // Prefer the push `copy` content (e.g. a registration link)
+                // over the displayed title/body text when it was provided.
+                let copyText = (message.copy?.isEmpty == false) ? message.copy! : (message.attributedText?.string ?? "")
                 if #available(iOS 14.0, *) {
                     var items = [[String: Any]]()
-                    items.append([UTType.utf8PlainText.identifier: message.attributedText?.string ?? ""])
+                    items.append([UTType.utf8PlainText.identifier: copyText])
                     if let image = sourceView.imageView.image {
                         items.append([UTType.image.identifier: image])
                     }
                     UIPasteboard.general.items = items
                 } else {
-                    UIPasteboard.general.string = message.attributedText?.string ?? ""
+                    UIPasteboard.general.string = copyText
                 }
                 self?.showSnackbar(text: "Copy".localized)
         }))
