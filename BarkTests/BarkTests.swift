@@ -6,6 +6,7 @@
 //  Copyright © 2021 Fin. All rights reserved.
 //
 
+@testable import Bark
 import XCTest
 
 class BarkTests: XCTestCase {
@@ -15,6 +16,19 @@ class BarkTests: XCTestCase {
 
     override func tearDownWithError() throws {
         // Put teardown code here. This method is called after the invocation of each test method in the class.
+    }
+
+    func testMessageCopyPreservedInHistoryModel() throws {
+        let link = "https://example.com/verify?token=abc"
+        let message = Message(dict: [
+            "id": "test-copy",
+            "title": "Oracle registration link",
+            "body": "Long-press the notification to copy the link",
+            "copy": link,
+            "createDate": Date().timeIntervalSince1970
+        ])
+        XCTAssertEqual(message.copy, link)
+        XCTAssertEqual(MessageItemModel(message: message).copy, link)
     }
 
     func testExample() throws {
