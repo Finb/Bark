@@ -20,6 +20,9 @@ enum BarkSettingKey: String {
     case currentServerId = "me.fin.bark.servers.currentServerId"
     
     case selectedViewControllerIndex = "me.fin.bark.selectedViewControllerIndex"
+
+    /// 已置顶的分组
+    case pinnedGroups = "me.fin.bark.pinnedGroups"
 }
 
 class BarkSettings: @unchecked Sendable {

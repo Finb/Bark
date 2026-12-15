@@ -74,6 +74,12 @@ class MessageItemView: UIView {
         }
     }
 
+    var datePrefix: String? {
+        didSet {
+            refreshDateLabel()
+        }
+    }
+
     var maskAlpha: CGFloat = 0 {
         didSet {
             blackMaskView.alpha = maskAlpha
@@ -96,7 +102,7 @@ class MessageItemView: UIView {
     
     init() {
         super.init(frame: .zero)
-        self.backgroundColor = BKColor.background.primary
+        self.backgroundColor = .clear
         self.addSubview(panel)
         panel.addSubview(contentStackView)
         panel.addSubview(dateLabel)
@@ -117,7 +123,7 @@ class MessageItemView: UIView {
             } else {
                 self.message?.dateStyle = .relative
             }
-            self.dateLabel.text = self.message?.dateText
+            self.refreshDateLabel()
         }).disposed(by: rx.disposeBag)
         
         self.bodyLabel.customTapAction = { [weak self] in
@@ -133,6 +139,10 @@ class MessageItemView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
     
+    private func refreshDateLabel() {
+        dateLabel.text = [datePrefix, message?.dateText].compactMap { $0 }.joined(separator: " · ")
+    }
+
     func layoutView() {
         contentStackView.snp.makeConstraints { make in
             make.top.equalTo(16)
@@ -181,7 +191,7 @@ extension MessageItemView {
     func setMessage(message: MessageItemModel) {
         self.bodyLabel.attributedText = message.attributedText
         self.accessibilityLabel = message.attributedText?.string
-        self.dateLabel.text = message.dateText
+        self.refreshDateLabel()
         if let image = message.image {
             imageView.isHidden = false
             // 图片未缓存时，使用的默认尺寸

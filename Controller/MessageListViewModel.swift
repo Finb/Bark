@@ -160,14 +160,36 @@ class MessageListViewModel: ViewModel, ViewModelType {
         return messages
     }
 
+    /// 分组排序：置顶分组在前，两段内部保持 groups 原有的时间倒序
+    /// - Note: groups 已按 createDate 倒序并做过 distinct，每个元素就是该分组最新的一条消息
+    private func getOrderedGroupNames(_ groups: Results<Message>) -> [String?] {
+        var pinnedGroups: [String?] = []
+        var normalGroups: [String?] = []
+        pinnedGroups.reserveCapacity(groups.count)
+        normalGroups.reserveCapacity(groups.count)
+
+        let pinSettingManager = GroupPinSettingManager.shared
+        for message in groups {
+            let group = message.group
+            if pinSettingManager.isPinned(group) {
+                pinnedGroups.append(group)
+            } else {
+                normalGroups.append(group)
+            }
+        }
+        pinnedGroups.append(contentsOf: normalGroups)
+        return pinnedGroups
+    }
+
     /// 获取 group 列表下一页数据
     private func getGroupNextPage(page: Int, pageCount: Int) -> [MessageListCellItem] {
         guard let groups, let results else {
             return []
         }
         
+        let orderedGroupNames = getOrderedGroupNames(groups)
         let startIndex = page * pageCount
-        let endIndex = min(startIndex + pageCount, groups.count)
+        let endIndex = min(startIndex + pageCount, orderedGroupNames.count)
         guard endIndex > startIndex else {
             return []
         }
@@ -175,7 +197,7 @@ class MessageListViewModel: ViewModel, ViewModelType {
         var items: [MessageListCellItem] = []
         
         for i in startIndex..<endIndex {
-            let group = groups[i].group
+            let group = orderedGroupNames[i]
             let messageResult = getMessages(in: results, group: group)
                 
             var messages: [MessageItemModel] = []
@@ -308,6 +330,7 @@ class MessageListViewModel: ViewModel, ViewModelType {
             }).disposed(by: rx.disposeBag)
         
         // 重新加载已加载的页的数据，最多10页
+        // 新消息、分组置顶状态变化等场景都会触发重新加载
         input.reload.drive(onNext: { [weak self] _ in
             guard let self, self.page > 0, self.page <= 10 else { return }
             // 刷新已加载的页的数据
@@ -379,43 +402,20 @@ class MessageListViewModel: ViewModel, ViewModelType {
         
         // 删除群组中某一条消息
         input.itemDeleteInGroup.drive(onNext: { [weak self] model in
-            guard let self, let results else { return }
-            
-            guard var section = messagesRelay.value.first else {
-                return
-            }
-
-            // 删除数据库里的 message
-            Task {
+            Task { @MainActor [weak self] in
+                guard let self else { return }
                 do {
+                    // 等待删除提交后再重建列表，避免读取到未提交的旧数据
                     try await MessageDeletionCoordinator.delete(ids: [model.id])
                 } catch {
                     self.errorAlert.accept(error.localizedDescription)
                 }
+                guard self.page > 0 else { return }
+                let messages = self.getPage(page: 0, pageCount: self.page * self.pageCount)
+                messagesRelay.accept(
+                    [MessageSection(header: "model", messages: messages)]
+                )
             }
-            
-            if let index = section.messages.firstIndex(where: { item in
-                if case .messageGroup(_, _, let messages) = item {
-                    return messages.contains { item in
-                        return item.id == model.id
-                    }
-                }
-                return false
-            }) {
-                // 用最新的数据，重新生成 cellItem
-                if case .messageGroup(let name, _, var messages) = section.messages[index] {
-                    let messagesResult = self.getMessages(in: results, group: messages.first?.group)
-                    messages = messagesResult.prefix(5).map { MessageItemModel(message: $0) }
-                    if messages.count == 0 {
-                        section.messages.remove(at: index)
-                    } else {
-                        section.messages[index] = .messageGroup(name: name, totalCount: messagesResult.count, messages: messages)
-                    }
-                }
-            }
-            
-            messagesRelay.accept([section])
-            
         }).disposed(by: rx.disposeBag)
         
         // 批量删除

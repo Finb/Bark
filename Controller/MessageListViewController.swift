@@ -212,6 +212,15 @@ class MessageListViewController: BaseViewController<MessageListViewModel> {
                     self.alertMessage(message: message, sourceView: sourceView, sourceCell: cell)
                 }
                 cell.cellData = (title, totalCount, messages)
+                cell.isPinned = GroupPinSettingManager.shared.isPinned(messages.first?.group)
+                cell.pinAction = { [weak self, weak cell] in
+                    guard let self, let cell else { return }
+                    self.togglePin(for: cell)
+                }
+                cell.menuDeleteAction = { [weak self, weak cell] in
+                    guard let self, let cell, let indexPath = self.tableView.indexPath(for: cell) else { return }
+                    self.requestDelete(at: indexPath)
+                }
                 cell.isExpanded = self.expandedGroup.contains(title)
                 return cell
             }
@@ -338,6 +347,39 @@ class MessageListViewController: BaseViewController<MessageListViewModel> {
         alertController.addAction(UIAlertAction(title: "Cancel".localized, style: .cancel, handler: nil))
         self.navigationController?.present(alertController, animated: true, completion: nil)
     }
+
+    /// 切换分组置顶状态，并刷新列表顺序
+    private func togglePin(for cell: MessageGroupTableViewCell) {
+        guard let message = cell.cellData?.messages.first else { return }
+        cell.isPinned = GroupPinSettingManager.shared.toggle(message.group)
+        DispatchQueue.main.async { [weak self] in
+            self?.reloadRelay.accept(())
+        }
+    }
+
+    /// 删除指定行。单条消息直接删除，分组删除前需要用户确认（和左滑删除保持一致）
+    /// - Parameter completion: 删除结果，左滑删除用于关闭左滑菜单
+    private func requestDelete(at indexPath: IndexPath, completion: ((Bool) -> Void)? = nil) {
+        guard let cell = tableView.cellForRow(at: indexPath) else { return }
+
+        // 单条消息直接删除，不弹出提示
+        if cell is MessageTableViewCell {
+            tableView.dataSource?.tableView?(tableView, commit: .delete, forRowAt: indexPath)
+            completion?(true)
+            return
+        }
+
+        let alertView = UIAlertController(title: nil, message: "removeNotice".localized, preferredStyle: .alert)
+        alertView.addAction(UIAlertAction(title: "removeMessage".localized, style: .destructive, handler: { [weak self] _ in
+            guard let self else { return }
+            self.tableView.dataSource?.tableView?(self.tableView, commit: .delete, forRowAt: indexPath)
+            completion?(true)
+        }))
+        alertView.addAction(UIAlertAction(title: "Cancel".localized, style: .cancel, handler: { _ in
+            completion?(false)
+        }))
+        present(alertView, animated: true, completion: nil)
+    }
     
     private func alertMessage(message: MessageItemModel, sourceView: MessageItemView, sourceCell: UITableViewCell) {
         let alertController = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
@@ -409,30 +451,31 @@ class MessageListViewController: BaseViewController<MessageListViewModel> {
 
 extension MessageListViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
-        let action = UIContextualAction(style: .destructive, title: "removeMessage".localized) { [weak self] _, _, actionPerformed in
+        let deleteAction = UIContextualAction(style: .destructive, title: "removeMessage".localized) { [weak self] _, _, actionPerformed in
             guard let self else { return }
-            
-            if self.tableView.cellForRow(at: indexPath) is MessageTableViewCell {
-                // 单个消息直接删除，不弹出提示
-                self.tableView.dataSource?.tableView?(self.tableView, commit: .delete, forRowAt: indexPath)
+            self.requestDelete(at: indexPath, completion: actionPerformed)
+        }
+        var actions: [UIContextualAction] = [deleteAction]
+
+        // 只有分组支持置顶
+        if let groupCell = tableView.cellForRow(at: indexPath) as? MessageGroupTableViewCell {
+            let isPinned = groupCell.isPinned
+            let pinAction = UIContextualAction(
+                style: .normal,
+                title: (isPinned ? "unpinGroup" : "pinGroup").localized
+            ) { [weak self, weak groupCell] _, _, actionPerformed in
+                guard let self, let groupCell else {
+                    actionPerformed(false)
+                    return
+                }
+                self.togglePin(for: groupCell)
                 actionPerformed(true)
-                return
             }
-            
-            // 群组消息删除，弹出个确认提示
-            let alertView = UIAlertController(title: nil, message: "removeNotice".localized, preferredStyle: .alert)
-            alertView.addAction(UIAlertAction(title: "removeMessage".localized, style: .destructive, handler: { _ in
-                self.tableView.dataSource?.tableView?(self.tableView, commit: .delete, forRowAt: indexPath)
-                actionPerformed(true)
-            }))
-            alertView.addAction(UIAlertAction(title: "Cancel".localized, style: .cancel, handler: { _ in
-                actionPerformed(false)
-            }))
-            self.present(alertView, animated: true, completion: nil)
+            pinAction.backgroundColor = BKColor.blue.base
+            actions.append(pinAction)
         }
 
-        let configuration = UISwipeActionsConfiguration(actions: [action])
-        return configuration
+        return UISwipeActionsConfiguration(actions: actions)
     }
 }
 
