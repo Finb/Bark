@@ -205,8 +205,8 @@ class MessageListViewModel: ViewModel, ViewModelType {
                 messages.append(MessageItemModel(message: messageResult[i]))
             }
             if messages.count == 1 {
-                // 只有一条，就不要折叠
-                items.append(.message(model: messages[0]))
+                // 只有一条，就不要折叠，但保留群组显示模式下的置顶能力
+                items.append(.singleGroupMessage(model: messages[0]))
             } else if messages.count > 0 {
                 // 多条消息时，折叠显示
                 items.append(.messageGroup(name: group ?? "default".localized, totalCount: messageResult.count, messages: messages))
@@ -350,7 +350,7 @@ class MessageListViewModel: ViewModel, ViewModelType {
             
             // 根据类型删除数据
             switch item {
-            case .message(let model):
+            case .message(let model), .singleGroupMessage(let model):
                 // 删除数据库对应消息
                 Task {
                     do {
@@ -361,10 +361,12 @@ class MessageListViewModel: ViewModel, ViewModelType {
                 }
                 // 删除 cell item
                 section.messages.removeAll { cellItem in
-                    if case .message(let m) = cellItem {
+                    switch cellItem {
+                    case .message(let m), .singleGroupMessage(let m):
                         return m.id == model.id
+                    default:
+                        return false
                     }
-                    return false
                 }
             case .messageGroup(let groupName, _, let messages):
                 // 删除数据库中对应分组

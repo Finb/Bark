@@ -173,7 +173,7 @@ class MessageListViewController: BaseViewController<MessageListViewModel> {
             guard let self else { return UITableViewCell() }
             
             switch item {
-            case .message(let message):
+            case .message(let message), .singleGroupMessage(let message):
                 guard let cell = tableView.dequeueReusableCell(withIdentifier: "\(MessageTableViewCell.self)") as? MessageTableViewCell else {
                     return UITableViewCell()
                 }
@@ -182,6 +182,11 @@ class MessageListViewController: BaseViewController<MessageListViewModel> {
                     self.alertMessage(message: message, sourceView: sourceView, sourceCell: cell)
                 }
                 cell.message = message
+                if case .singleGroupMessage = item {
+                    cell.isPinned = GroupPinSettingManager.shared.isPinned(message.group)
+                } else {
+                    cell.isPinned = false
+                }
                 return cell
             case .messageGroup(let title, let totalCount, let messages):
                 guard let cell = tableView.dequeueReusableCell(withIdentifier: "\(MessageGroupTableViewCell.self)") as? MessageGroupTableViewCell else {
@@ -213,9 +218,10 @@ class MessageListViewController: BaseViewController<MessageListViewModel> {
                 }
                 cell.cellData = (title, totalCount, messages)
                 cell.isPinned = GroupPinSettingManager.shared.isPinned(messages.first?.group)
+                let group = messages.first?.group
                 cell.pinAction = { [weak self, weak cell] in
                     guard let self, let cell else { return }
-                    self.togglePin(for: cell)
+                    cell.isPinned = self.togglePin(group: group)
                 }
                 cell.menuDeleteAction = { [weak self, weak cell] in
                     guard let self, let cell, let indexPath = self.tableView.indexPath(for: cell) else { return }
@@ -348,13 +354,14 @@ class MessageListViewController: BaseViewController<MessageListViewModel> {
         self.navigationController?.present(alertController, animated: true, completion: nil)
     }
 
-    /// 切换分组置顶状态，并刷新列表顺序
-    private func togglePin(for cell: MessageGroupTableViewCell) {
-        guard let message = cell.cellData?.messages.first else { return }
-        cell.isPinned = GroupPinSettingManager.shared.toggle(message.group)
+    /// 切换分组置顶状态，并刷新列表顺序，返回切换后的状态
+    @discardableResult
+    private func togglePin(group: String?) -> Bool {
+        let isPinned = GroupPinSettingManager.shared.toggle(group)
         DispatchQueue.main.async { [weak self] in
             self?.reloadRelay.accept(())
         }
+        return isPinned
     }
 
     /// 删除指定行。单条消息直接删除，分组删除前需要用户确认（和左滑删除保持一致）
@@ -457,25 +464,47 @@ extension MessageListViewController: UITableViewDelegate {
         }
         var actions: [UIContextualAction] = [deleteAction]
 
-        // 只有分组支持置顶
-        if let groupCell = tableView.cellForRow(at: indexPath) as? MessageGroupTableViewCell {
-            let isPinned = groupCell.isPinned
-            let pinAction = UIContextualAction(
-                style: .normal,
-                title: (isPinned ? "unpinGroup" : "pinGroup").localized
-            ) { [weak self, weak groupCell] _, _, actionPerformed in
-                guard let self, let groupCell else {
-                    actionPerformed(false)
-                    return
-                }
-                self.togglePin(for: groupCell)
-                actionPerformed(true)
-            }
-            pinAction.backgroundColor = BKColor.blue.base
+        if let pinAction = pinAction(for: indexPath) {
             actions.append(pinAction)
         }
 
         return UISwipeActionsConfiguration(actions: actions)
+    }
+
+    /// 置顶左滑操作：多条分组和群组显示模式下的单条消息支持
+    private func pinAction(for indexPath: IndexPath) -> UIContextualAction? {
+        switch dataSource[indexPath] {
+        case .messageGroup(_, _, let messages):
+            guard let cell = tableView.cellForRow(at: indexPath) as? MessageGroupTableViewCell else { return nil }
+            return makePinAction(group: messages.first?.group, isPinned: cell.isPinned) { [weak cell] in
+                cell?.isPinned = $0
+            }
+        case .singleGroupMessage(let model):
+            guard let cell = tableView.cellForRow(at: indexPath) as? MessageTableViewCell else { return nil }
+            return makePinAction(group: model.group, isPinned: cell.isPinned) { [weak cell] in
+                // 防止左滑菜单打开期间外部 reload 导致 cell 被复用
+                guard let cell, cell.message?.id == model.id else { return }
+                cell.isPinned = $0
+            }
+        case .message:
+            return nil
+        }
+    }
+
+    private func makePinAction(group: String?, isPinned: Bool, onToggle: @escaping (Bool) -> Void) -> UIContextualAction {
+        let action = UIContextualAction(
+            style: .normal,
+            title: (isPinned ? "unpinGroup" : "pinGroup").localized
+        ) { [weak self] _, _, actionPerformed in
+            guard let self else {
+                actionPerformed(false)
+                return
+            }
+            onToggle(self.togglePin(group: group))
+            actionPerformed(true)
+        }
+        action.backgroundColor = BKColor.blue.base
+        return action
     }
 }
 

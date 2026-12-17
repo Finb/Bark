@@ -23,6 +23,13 @@ class MessageTableViewCell: UITableViewCell {
         }
     }
 
+    /// 是否置顶（仅群组显示模式下的单条消息使用）
+    var isPinned: Bool = false {
+        didSet {
+            messageView.datePrefix = isPinned ? "pinGroup".localized : nil
+        }
+    }
+
     var tapAction: ((_ message: MessageItemModel, _ sourceView: MessageItemView) -> Void)? {
         didSet {
             messageView.tapAction = tapAction

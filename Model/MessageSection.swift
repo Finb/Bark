@@ -14,13 +14,16 @@ import RxDataSources
 enum MessageListCellItem: Equatable {
     /// 单条消息
     case message(model: MessageItemModel)
+    /// 群组显示模式下，单条消息
+    case singleGroupMessage(model: MessageItemModel)
     /// 一组消息，可以收缩折叠
     case messageGroup(name: String, totalCount: Int, messages: [MessageItemModel])
     
     // 确定 cell 内部是否需要更新
     static func == (lhs: Self, rhs: Self) -> Bool {
         switch (lhs, rhs) {
-        case (.message(let l), .message(let r)):
+        case (.message(let l), .message(let r)),
+             (.singleGroupMessage(let l), .singleGroupMessage(let r)):
             return l.id == r.id && l.dateText == r.dateText
         case (.messageGroup(let l, _, let lMessages), .messageGroup(let r, _, let rMessages)):
             if l != r {
@@ -50,7 +53,7 @@ extension MessageListCellItem: IdentifiableType {
     // 确定整个 cell 是否删除或替换
     var identity: String {
         switch self {
-        case .message(let model):
+        case .message(let model), .singleGroupMessage(let model):
             return "list_\(model.id)_\(model.createDate?.timeInterval ?? 0)"
         case .messageGroup(_, _, let messages):
             return "group_\(messages.first?.group ?? "default".localized)_\(messages.first?.createDate?.timeInterval ?? 0)"
