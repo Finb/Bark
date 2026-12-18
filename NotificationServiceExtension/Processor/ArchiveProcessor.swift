@@ -24,6 +24,7 @@ class ArchiveProcessor: NotificationContentProcessor {
             let subtitle = alert?["subtitle"] as? String
             let body = alert?["body"] as? String
             let url = userInfo["url"] as? String
+            let copy = userInfo["copy"] as? String
             let group = userInfo["group"] as? String
             let image = userInfo["image"] as? String
             let id = userInfo["id"] as? String
@@ -64,6 +65,9 @@ class ArchiveProcessor: NotificationContentProcessor {
             }
             if let url = url {
                 messageDict["url"] = url
+            }
+            if let copy = copy {
+                messageDict["copy"] = copy
             }
             if let image = image {
                 messageDict["image"] = image

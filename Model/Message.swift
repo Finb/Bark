@@ -21,6 +21,7 @@ class Message: Object {
     @Persisted var body: String?
     @Persisted var bodyType: String?
     @Persisted var url: String?
+    @Persisted var copy: String?
     @Persisted(indexed: true) var image: String?
     @Persisted(indexed: true) var group: String?
     @Persisted(indexed: true) var createDate: Date?
@@ -50,6 +51,7 @@ class Message: Object {
         self.body = json["body"].string
         self.bodyType = json["bodyType"].string
         self.url = json["url"].string
+        self.copy = json["copy"].string
         self.image = json["image"].string
         self.group = json["group"].string
         self.createDate = Date(timeIntervalSince1970: TimeInterval(createDate))
@@ -77,6 +79,9 @@ class Message: Object {
         }
         if let url = dict["url"] as? String {
             self.url = url
+        }
+        if let copy = dict["copy"] as? String {
+            self.copy = copy
         }
         if let image = dict["image"] as? String {
             self.image = image
