@@ -102,20 +102,19 @@ class CryptoSettingViewModel: ViewModel, ViewModelType {
         }).disposed(by: rx.disposeBag)
 
         let copyScript = input.copyScript
-            .filter { [weak self] fields in
+            .compactMap { [weak self] fields -> (CryptoSettingFields, String)? in
                 do {
-                    try AESCryptoModel.validate(cryptoFields: fields)
-                    // 保存配置
+                    let keyBytes = try AESCryptoModel.validate(cryptoFields: fields)
                     self?.dependencies.settingFieldRelay.accept(self?.preservingIv(fields))
-                    return true
+                    return (fields, keyBytes.base64EncodedString())
                 } catch {
                     showSnackbar.accept(error.rawString())
-                    return false
+                    return nil
                 }
             }
         let copy = Driver.combineLatest(copyScript, dependencies.deviceKey, dependencies.serverAddress)
-            .compactMap { fields, deviceKey, serverAddress -> String? in
-                let key = fields.key ?? ""
+            .map { settings, deviceKey, serverAddress -> String in
+                let (fields, keyBase64) = settings
                 let iv = randomIv(mode: fields.mode)
                 var previewFields = fields
                 previewFields.iv = iv
@@ -132,13 +131,14 @@ class CryptoSettingViewModel: ViewModel, ViewModelType {
                         // push payload
                         const json = JSON.stringify({ body: "test", sound: "birdsong" });
 
-                        // \("keyComment".localized(with: Int(fields.algorithm.suffix(3))! / 8))
-                        const key = '\(key)';
+                        // Base64 • \(fields.algorithm)
+                        const keyBase64 = '\(keyBase64)';
+                        const keyBytes = Buffer.from(keyBase64, 'base64');
                         // \("ivComment".localized)
                         const iv = '\(iv)';
 
                         // AES-\(fields.algorithm.suffix(3))-GCM
-                        const cipher = crypto.createCipheriv('aes-\(fields.algorithm.suffix(3))-gcm', Buffer.from(key, 'utf8'), Buffer.from(iv, 'utf8'));
+                        const cipher = crypto.createCipheriv('aes-\(fields.algorithm.suffix(3))-gcm', keyBytes, Buffer.from(iv, 'utf8'));
                         const encrypted = Buffer.concat([
                           cipher.update(json, 'utf8'),
                           cipher.final()
@@ -177,17 +177,17 @@ class CryptoSettingViewModel: ViewModel, ViewModelType {
                         # push payload
                         json='{"body": "test", "sound": "birdsong"}'
 
-                        # \("keyComment".localized(with: Int(fields.algorithm.suffix(3))! / 8)) )
-                        key='\(key)'
+                        # Base64 • \(fields.algorithm)
+                        keyBase64='\(keyBase64)'
                         # \("ivComment".localized)
                         iv='\(iv)'
 
                         # \("opensslEncodingComment".localized)
-                        key=$(printf $key | xxd -ps -c 200)
-                        iv=$(printf $iv | xxd -ps -c 200)
+                        keyHex=$(printf %s "$keyBase64" | openssl base64 -d -A | xxd -ps -c 200)
+                        iv=$(printf %s "$iv" | xxd -ps -c 200)
                         
                         # \("base64Notice".localized)
-                        ciphertext=$(echo -n $json | openssl enc -aes-\(fields.algorithm.suffix(3))-\(fields.mode.lowercased()) -K $key \(iv.count > 0 ? "-iv $iv " : "")| base64)
+                        ciphertext=$(echo -n $json | openssl enc -aes-\(fields.algorithm.suffix(3))-\(fields.mode.lowercased()) -K "$keyHex" \(iv.count > 0 ? "-iv $iv " : "")| base64)
 
                         # \("consoleComment".localized) "\((try? AESCryptoModel(cryptoFields: previewFields).encrypt(text: "{\"body\": \"test\", \"sound\": \"birdsong\"}")) ?? "")"
                         echo $ciphertext
@@ -202,7 +202,7 @@ class CryptoSettingViewModel: ViewModel, ViewModelType {
             initial: Driver.just((
                 algorithmList: [Algorithm.aes128, Algorithm.aes192, Algorithm.aes256],
                 modeList: ["CBC", "ECB", "GCM"],
-                paddingList: ["pkcs7"],
+                paddingList: [dependencies.settingFieldRelay.value?.padding ?? "noPadding"],
                 initialFields: dependencies.settingFieldRelay.value
             )),
             modeListChanged: modeList,

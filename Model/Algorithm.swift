@@ -8,6 +8,7 @@
 
 import CryptoSwift
 import Foundation
+import Security
 
 enum Algorithm: String {
     case aes128 = "AES128"
@@ -31,6 +32,38 @@ enum Algorithm: String {
             return 32
         }
     }
+
+    func generateBase64Key() throws -> String {
+        var keyBytes = [UInt8](repeating: 0, count: keyLength)
+        guard SecRandomCopyBytes(kSecRandomDefault, keyLength, &keyBytes) == errSecSuccess else {
+            throw "keyGenerationFailed".localized
+        }
+        return Data(keyBytes).base64EncodedString()
+    }
+}
+
+enum KeyEncoding: String, Codable {
+    case utf8, base64
+
+    func prompt(byteCount: Int) -> String {
+        switch self {
+        case .utf8: return "enterKey".localized(with: byteCount)
+        case .base64: return "enterBase64Key".localized(with: byteCount * 8)
+        }
+    }
+
+    func keyBytes(from keyText: String) throws -> Data {
+        switch self {
+        case .utf8:
+            return Data(keyText.utf8)
+        case .base64:
+            guard let keyBytes = Data(base64Encoded: keyText),
+                  keyBytes.base64EncodedString() == keyText else {
+                throw "invalidBase64Key".localized
+            }
+            return keyBytes
+        }
+    }
 }
 
 struct CryptoSettingFields: Codable {
@@ -39,21 +72,29 @@ struct CryptoSettingFields: Codable {
     let padding: String
     let key: String?
     var iv: String?
+    // Settings saved before encoding selection used UTF-8.
+    var keyEncoding: KeyEncoding?
+    var encoding: KeyEncoding { keyEncoding ?? .utf8 }
+
+    /// Decode the stored key text into the raw bytes used by AES.
+    func decodedKeyBytes() throws -> Data {
+        try encoding.keyBytes(from: key ?? "")
+    }
 }
 
 struct AESCryptoModel {
-    let key: String
     let mode: BlockMode
     let padding: Padding
     let aes: AES
 
     @discardableResult
-    static func validate(cryptoFields: CryptoSettingFields) throws -> String {
+    static func validate(cryptoFields: CryptoSettingFields) throws -> Data {
         guard let algorithm = Algorithm(rawValue: cryptoFields.algorithm) else {
             throw "Invalid algorithm"
         }
-        guard let key = cryptoFields.key, algorithm.keyLength == key.count else {
-            throw String(format: "enterKey".localized, algorithm.keyLength)
+        let keyBytes = try cryptoFields.decodedKeyBytes()
+        guard keyBytes.count == algorithm.keyLength else {
+            throw cryptoFields.encoding.prompt(byteCount: algorithm.keyLength)
         }
         guard algorithm.modes.contains(cryptoFields.mode) else {
             throw "Invalid Mode"
@@ -61,7 +102,7 @@ struct AESCryptoModel {
         guard ["noPadding", "pkcs7"].contains(cryptoFields.padding) else {
             throw "Invalid Padding"
         }
-        return key
+        return keyBytes
     }
 
     /// 校验 iv 的长度并返回，CBC/GCM 必须传 iv
@@ -77,7 +118,7 @@ struct AESCryptoModel {
     }
 
     init(cryptoFields: CryptoSettingFields) throws {
-        let key = try AESCryptoModel.validate(cryptoFields: cryptoFields)
+        let keyBytes = try AESCryptoModel.validate(cryptoFields: cryptoFields)
         let iv = try AESCryptoModel.iv(for: cryptoFields)
 
         let mode: BlockMode
@@ -102,10 +143,9 @@ struct AESCryptoModel {
             throw "Invalid Padding"
         }
 
-        self.key = key
         self.mode = mode
         self.padding = padding
-        self.aes = try AES(key: key.bytes, blockMode: self.mode, padding: self.padding)
+        self.aes = try AES(key: Array(keyBytes), blockMode: self.mode, padding: self.padding)
     }
 
     func encrypt(text: String) throws -> String {

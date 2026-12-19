@@ -10,6 +10,9 @@ struct EncryptionView: View {
     @State private var mode = "GCM"
     @State private var padding = "noPadding"
     @State private var key = ""
+    @State private var encoding: KeyEncoding = .utf8
+    @State private var pendingEncoding: KeyEncoding?
+    @State private var didLoad = false
     @State private var errorMessage: String?
     @State private var isSyncing = false
     @State private var syncFailed = false
@@ -39,11 +42,29 @@ struct EncryptionView: View {
 
             LabeledContent(paddingLabel, value: padding)
 
-            TextField("enterKey".localized(with: algorithm.keyLength), text: $key)
+            // Choose key encoding
+            Picker("keyEncoding", selection: encodingSelection) {
+                Text(verbatim: "UTF-8").tag(KeyEncoding.utf8)
+                Text(verbatim: "Base64").tag(KeyEncoding.base64)
+            }
+            .disabled(isSyncing)
+            .alert("clearKeyOnEncodingChange", isPresented: Binding(
+                get: { pendingEncoding != nil },
+                set: { if !$0 { pendingEncoding = nil } }
+            ), presenting: pendingEncoding) { requested in
+                Button("confirm", role: .destructive) {
+                    key = ""
+                    encoding = requested
+                    errorMessage = nil
+                }
+                Button("Cancel", role: .cancel) {}
+            }
+
+            TextField(encoding.prompt(byteCount: algorithm.keyLength), text: $key)
                 .font(.system(.body, design: .monospaced))
                 .autocorrectionDisabled()
 
-            if let errorMessage {
+            if let errorMessage = keyError ?? errorMessage {
                 Text(verbatim: errorMessage)
                     .font(.caption2)
                     .foregroundStyle(.red)
@@ -73,14 +94,31 @@ struct EncryptionView: View {
                 Button(action: save) {
                     Image(systemName: "checkmark")
                 }
-                .disabled(!isValid)
+                .disabled(keyError != nil)
             }
         }
         .onAppear(perform: load)
     }
 
-    private var isValid: Bool {
-        key.isEmpty || key.count == algorithm.keyLength
+    private var encodingSelection: Binding<KeyEncoding> {
+        Binding(get: { encoding }, set: { requested in
+            guard requested != encoding else { return }
+            if key.isEmpty {
+                encoding = requested
+            } else {
+                pendingEncoding = requested
+            }
+        })
+    }
+
+    private var keyError: String? {
+        guard !key.isEmpty else { return nil }
+        do {
+            let keyBytes = try encoding.keyBytes(from: key)
+            return keyBytes.count == algorithm.keyLength ? nil : encoding.prompt(byteCount: algorithm.keyLength)
+        } catch {
+            return error.rawString()
+        }
     }
 
     private func padding(for mode: String) -> String {
@@ -88,12 +126,16 @@ struct EncryptionView: View {
     }
 
     private func load() {
+        // Returning from a picker should not overwrite unsaved edits.
+        guard !didLoad else { return }
+        didLoad = true
         guard let fields = CryptoSettingManager.shared.fields,
               let storedAlgorithm = Algorithm(rawValue: fields.algorithm)
         else {
             return
         }
 
+        encoding = fields.encoding
         algorithm = storedAlgorithm
         mode = storedAlgorithm.modes.contains(fields.mode) ? fields.mode : storedAlgorithm.modes[0]
         padding = padding(for: mode)
@@ -112,7 +154,8 @@ struct EncryptionView: View {
             mode: mode,
             padding: padding,
             key: key,
-            iv: currentIv
+            iv: currentIv,
+            keyEncoding: encoding
         )
 
         do {
@@ -149,6 +192,7 @@ struct EncryptionView: View {
                     return
                 }
 
+                encoding = fields.encoding
                 algorithm = storedAlgorithm
                 mode = storedAlgorithm.modes.contains(fields.mode) ? fields.mode : storedAlgorithm.modes[0]
                 padding = fields.padding
