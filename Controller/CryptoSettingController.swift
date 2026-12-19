@@ -14,11 +14,35 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
     let modeFeild = DropBoxView(values: ["CBC", "ECB", "GCM"])
     let paddingField = DropBoxView(values: ["pkcs7"])
 
-    let keyTextField: BorderTextField = {
+    private let encodingControl = UISegmentedControl(items: ["UTF-8", "Base64"])
+    private var encoding: KeyEncoding = .base64
+    private let generateButton = keyAction(title: "generateKey".localized, icon: "wand.and.stars")
+    private let copyKeyButton = keyAction(title: "copyEncryptionKey".localized, icon: "doc.on.doc")
+    private lazy var keyActions = UIStackView(arrangedSubviews: [generateButton, copyKeyButton])
+
+    private static func keyAction(title: String, icon: String) -> UIButton {
+        var config = UIButton.Configuration.tinted()
+        config.baseForegroundColor = BKColor.lightBlue.darken3
+        config.baseBackgroundColor = BKColor.lightBlue.darken3
+        config.cornerStyle = .fixed
+        config.background.cornerRadius = 8
+        config.title = title
+        config.image = UIImage(systemName: icon)
+        config.imagePadding = 6
+        config.buttonSize = .small
+        config.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 10, bottom: 10, trailing: 10)
+        config.titleLineBreakMode = .byWordWrapping
+        return UIButton(configuration: config)
+    }
+
+    private let keyTextField: BorderTextField = {
         let textField = BorderTextField(title: "Key")
-        textField.font = UIFont.preferredFont(ofSize: 14)
-        textField.adjustsFontForContentSizeCategory = true
-        textField.placeholder = "enterKey".localized(with: 16)
+        textField.autocapitalizationType = .none
+        textField.autocorrectionType = .no
+        textField.spellCheckingType = .no
+        textField.smartQuotesType = .no
+        textField.smartDashesType = .no
+        textField.accessibilityLabel = "Key"
         return textField
     }()
 
@@ -87,6 +111,15 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
         self.scrollView.addSubview(paddingLabel)
         self.scrollView.addSubview(paddingField)
 
+        keyTextField.addTarget(self, action: #selector(updateCopyKeyButton), for: .editingChanged)
+        keyActions.distribution = .fillEqually
+        keyActions.spacing = 10
+        copyKeyButton.addTarget(self, action: #selector(copyKey), for: .touchUpInside)
+        encodingControl.accessibilityLabel = "keyEncoding".localized
+        encodingControl.addTarget(self, action: #selector(changeEncoding), for: .valueChanged)
+        generateButton.addTarget(self, action: #selector(generateKey), for: .touchUpInside)
+        self.scrollView.addSubview(encodingControl)
+        self.scrollView.addSubview(keyActions)
         self.scrollView.addSubview(keyLabel)
         self.scrollView.addSubview(keyTextField)
 
@@ -124,24 +157,96 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
             make.top.equalTo(paddingLabel.snp.bottom).offset(5)
         }
 
+        encodingControl.snp.makeConstraints { make in
+            make.top.equalTo(paddingField.snp.bottom).offset(18)
+            make.right.equalTo(paddingField)
+            make.left.greaterThanOrEqualTo(keyLabel.snp.right).offset(8)
+        }
         keyLabel.snp.makeConstraints { make in
-            make.top.equalTo(paddingField.snp.bottom).offset(20)
+            make.centerY.equalTo(encodingControl)
             make.left.equalTo(algorithmLabel)
         }
         keyTextField.snp.makeConstraints { make in
             make.left.right.height.equalTo(paddingField)
-            make.top.equalTo(keyLabel.snp.bottom).offset(5)
+            make.top.equalTo(encodingControl.snp.bottom).offset(8)
+        }
+
+        keyActions.snp.makeConstraints { make in
+            make.left.right.equalTo(keyTextField)
+            make.top.equalTo(keyTextField.snp.bottom).offset(10)
+        }
+        for button in [generateButton, copyKeyButton] {
+            button.snp.makeConstraints { $0.height.greaterThanOrEqualTo(44) }
         }
 
         copyButton.snp.makeConstraints { make in
             make.left.equalTo(keyTextField)
             make.right.equalTo(keyTextField)
-            make.height.equalTo(42)
-            make.top.equalTo(keyTextField.snp.bottom).offset(25)
-            make.bottom.equalToSuperview().offset(-20)
+            make.height.greaterThanOrEqualTo(48)
+            make.top.equalTo(keyActions.snp.bottom).offset(32)
+            make.bottom.equalToSuperview().offset(-24)
         }
 
-        self.view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(resign)))
+        view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(resign)))
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        let width = max(generateButton.intrinsicContentSize.width, copyKeyButton.intrinsicContentSize.width)
+        let axis: NSLayoutConstraint.Axis = width * 2 + keyActions.spacing > keyActions.bounds.width ? .vertical : .horizontal
+        if keyActions.axis != axis { keyActions.axis = axis }
+    }
+
+    private func setKey(_ key: String, encoding: KeyEncoding) {
+        self.encoding = encoding
+        encodingControl.selectedSegmentIndex = encoding == .base64 ? 1 : 0
+        keyTextField.text = key
+        updateCopyKeyButton()
+        if let algorithm = Algorithm(rawValue: algorithmFeild.currentValue ?? "") {
+            keyTextField.placeholder = encoding.prompt(byteCount: algorithm.keyLength)
+        }
+    }
+
+    @objc private func updateCopyKeyButton() {
+        copyKeyButton.isEnabled = keyTextField.hasText
+    }
+
+    private func confirmReplacement(_ message: String, action: @escaping () -> Void) {
+        guard keyTextField.hasText else {
+            action()
+            return
+        }
+        let alert = UIAlertController(title: message, message: nil, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Cancel".localized, style: .cancel))
+        alert.addAction(UIAlertAction(title: "confirm".localized, style: .destructive) { _ in action() })
+        present(alert, animated: true)
+    }
+
+    @objc private func changeEncoding() {
+        let requested: KeyEncoding = encodingControl.selectedSegmentIndex == 1 ? .base64 : .utf8
+        guard requested != encoding else { return }
+        encodingControl.selectedSegmentIndex = encoding == .base64 ? 1 : 0
+        confirmReplacement("clearKeyOnEncodingChange".localized) { [weak self] in
+            self?.setKey("", encoding: requested)
+        }
+    }
+
+    @objc private func copyKey() {
+        guard keyTextField.hasText else { return }
+        UIPasteboard.general.string = keyTextField.text
+        HUDSuccess("Copy".localized)
+    }
+
+    @objc private func generateKey() {
+        guard let algorithm = Algorithm(rawValue: algorithmFeild.currentValue ?? "") else { return }
+        confirmReplacement("replaceKeyOnGeneration".localized) { [weak self] in
+            do {
+                let key = try algorithm.generateBase64Key()
+                self?.setKey(key, encoding: .base64)
+            } catch {
+                HUDError(error.rawString())
+            }
+        }
     }
 
     @objc func resign() {
@@ -159,7 +264,8 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
                 algorithm: self.algorithmFeild.currentValue!,
                 mode: self.modeFeild.currentValue!,
                 padding: self.paddingField.currentValue!,
-                key: self.keyTextField.text
+                key: self.keyTextField.text,
+                keyEncoding: self.encoding
             )
         }
 
@@ -191,24 +297,25 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
             self?.algorithmFeild.values = val.algorithmList.map { $0.rawValue }
             self?.modeFeild.values = val.modeList
             self?.paddingField.values = val.paddingList
-            if let fields = val.initialFields {
-                self?.algorithmFeild.currentValue = fields.algorithm
-                self?.modeFeild.currentValue = fields.mode
-                self?.paddingField.currentValue = fields.padding
-                self?.keyTextField.text = fields.key
-            }
+            let fields = val.initialFields
+            // Use the recommanded e2e encryption algo, and align with watchOS
+            self?.algorithmFeild.currentValue = fields?.algorithm ?? Algorithm.aes256.rawValue
+            self?.modeFeild.currentValue = fields?.mode ?? "GCM"
+            self?.setKey(fields?.key ?? "", encoding: fields?.encoding ?? .base64)
         }).disposed(by: rx.disposeBag)
 
-        output.modeListChanged
-            .drive(self.modeFeild.rx.values)
-            .disposed(by: rx.disposeBag)
+        output.modeListChanged.drive(onNext: { [weak self] modes in
+            guard let self, self.modeFeild.values != modes else { return }
+            self.modeFeild.values = modes
+        }).disposed(by: rx.disposeBag)
 
         output.paddingListChanged
             .drive(self.paddingField.rx.values)
             .disposed(by: rx.disposeBag)
 
         output.keyLengthChanged.drive(onNext: { [weak self] keyLength in
-            self?.keyTextField.placeholder = "enterKey".localized(with: keyLength)
+            guard let self else { return }
+            self.keyTextField.placeholder = self.encoding.prompt(byteCount: keyLength)
         }).disposed(by: rx.disposeBag)
 
         output.showSnackbar.drive(onNext: { text in
