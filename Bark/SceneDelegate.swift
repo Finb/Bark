@@ -37,13 +37,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if let url = connectionOptions.urlContexts.first?.url {
             handle(url: url)
         }
-        if let response = connectionOptions.notificationResponse,
-           response.actionIdentifier != UNNotificationDismissActionIdentifier
-        {
-            appDelegate?.handleNotification(
-                userInfo: response.notification.request.content.userInfo
-            )
-        }
     }
 
     func sceneWillEnterForeground(_ scene: UIScene) {
