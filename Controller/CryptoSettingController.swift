@@ -58,6 +58,11 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
         self.title = "encryptionSettings".localized
         self.navigationItem.setRightBarButtonItem(item: UIBarButtonItem(customView: doneButton))
 
+        // Key 不完整时无法点击完成，提供取消按钮，不保存直接退出
+        let cancelItem = UIBarButtonItem(title: "Cancel".localized, style: .plain, target: self, action: #selector(cancel))
+        cancelItem.tintColor = BKColor.grey.darken4
+        self.navigationItem.setLeftBarButtonItem(item: cancelItem)
+
         self.view.addSubview(scrollView)
         scrollView.snp.makeConstraints { make in
             make.top.bottom.equalToSuperview()
@@ -146,6 +151,11 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
 
     @objc func resign() {
         self.view.endEditing(true)
+    }
+
+    @objc func cancel() {
+        self.view.endEditing(true)
+        self.navigationController?.dismiss(animated: true)
     }
 
     override func viewDidLoad() {
