@@ -33,6 +33,12 @@
             "state" : "translated",
             "value" : "添加成功！"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新增成功！"
+          }
         }
       }
     },
@@ -67,6 +73,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "添加私有服务器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新增私有伺服器"
           }
         }
       }
@@ -103,6 +115,12 @@
             "state" : "translated",
             "value" : "算法"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "演算法"
+          }
         }
       }
     },
@@ -134,6 +152,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "全部"
@@ -173,6 +197,12 @@
             "state" : "translated",
             "value" : "所有时间"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有時間"
+          }
         }
       }
     },
@@ -207,6 +237,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当推送请求URL没有指定 isArchive 参数时，将按照此设置来决定是否保存通知消息"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "當推播請求URL沒有指定 isArchive 參數時，將按照此設定來決定是否儲存通知訊息"
           }
         }
       }
@@ -243,6 +279,12 @@
             "state" : "translated",
             "value" : "设置角标"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定標記"
+          }
         }
       }
     },
@@ -277,6 +319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "如果提示 Decryption Failed， 尝试在 base64 命令后面 加上 -w 0"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果提示 Decryption Failed， 嘗試在 base64 命令後面 加上 -w 0"
           }
         }
       }
@@ -313,6 +361,12 @@
             "state" : "translated",
             "value" : "一个月之前"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一個月之前"
+          }
         }
       }
     },
@@ -348,6 +402,12 @@
             "state" : "translated",
             "value" : "一小时之前"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一小時之前"
+          }
         }
       }
     },
@@ -379,6 +439,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天之前"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "今天之前"
@@ -418,6 +484,12 @@
             "state" : "translated",
             "value" : "昨天之前"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "昨天之前"
+          }
         }
       }
     },
@@ -453,6 +525,12 @@
             "state" : "translated",
             "value" : "Bark 由 GitHub Actions 构建后上传到 App Store，此信息可帮助你确认当前版本是由开源代码所构建，未经任何人(包含作者)修改。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bark 由 GitHub Actions 建置後上傳到 App Store，此資訊可幫助你確認目前版本是由開放原始碼所建置，未經任何人(包含作者)修改。"
+          }
         }
       }
     },
@@ -484,6 +562,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "取消"
@@ -523,6 +607,12 @@
             "state" : "translated",
             "value" : "密文可能有特殊字符，所以记得 URL 编码一下。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密文可能有特殊字元，所以記得 URL 編碼一下。"
+          }
         }
       }
     },
@@ -554,6 +644,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "清除"
@@ -593,6 +689,12 @@
             "state" : "translated",
             "value" : "清除以下时间段的历史消息:"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除以下時間段的歷史訊息:"
+          }
         }
       }
     },
@@ -627,6 +729,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "关闭"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉"
           }
         }
       }
@@ -663,6 +771,12 @@
             "state" : "translated",
             "value" : "确定"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確定"
+          }
         }
       }
     },
@@ -697,6 +811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "确定删除服务器吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確定刪除伺服器嗎？"
           }
         }
       }
@@ -733,6 +853,12 @@
             "state" : "translated",
             "value" : "控制台将打印"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主控台會印出"
+          }
         }
       }
     },
@@ -767,6 +893,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "持续支持"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "持續支持"
           }
         }
       }
@@ -803,6 +935,12 @@
             "state" : "translated",
             "value" : "复制成功"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製成功"
+          }
         }
       }
     },
@@ -837,6 +975,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "复制"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製"
           }
         }
       }
@@ -873,6 +1017,12 @@
             "state" : "translated",
             "value" : "复制地址和Key"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製位址和Key"
+          }
         }
       }
     },
@@ -907,6 +1057,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "复制内容"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製內容"
           }
         }
       }
@@ -943,6 +1099,12 @@
             "state" : "translated",
             "value" : "复制发送脚本示例"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製傳送腳本範例"
+          }
         }
       }
     },
@@ -977,6 +1139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "复制Key"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製Key"
           }
         }
       }
@@ -1013,6 +1181,12 @@
             "state" : "translated",
             "value" : "复制到 iPhone"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製到 iPhone"
+          }
         }
       }
     },
@@ -1048,6 +1222,12 @@
             "state" : "translated",
             "value" : "已发送到 iPhone，打开 iPhone 上的 Bark 完成复制"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已傳送到 iPhone，開啟 iPhone 上的 Bark 完成複製"
+          }
         }
       }
     },
@@ -1079,6 +1259,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重要警告"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "重要警告"
@@ -1118,6 +1304,12 @@
             "state" : "translated",
             "value" : "重要警告权限未开启"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重要警告權限未開啟"
+          }
         }
       }
     },
@@ -1152,6 +1344,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重要警告推送将降级为普通推送"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重要警告推播將降級為普通推播"
           }
         }
       }
@@ -1188,6 +1386,12 @@
             "state" : "translated",
             "value" : "这里改成你自己的推送内容"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這裡改成你自己的推播內容"
+          }
         }
       }
     },
@@ -1222,6 +1426,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "推送标题"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推播標題"
           }
         }
       }
@@ -1258,6 +1468,12 @@
             "state" : "translated",
             "value" : "自定义铃声"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自訂鈴聲"
+          }
         }
       }
     },
@@ -1292,6 +1508,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "默认"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預設"
           }
         }
       }
@@ -1328,6 +1550,12 @@
             "state" : "translated",
             "value" : "默认保存"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預設儲存"
+          }
         }
       }
     },
@@ -1362,6 +1590,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "默认铃声"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預設鈴聲"
           }
         }
       }
@@ -1398,6 +1632,12 @@
             "state" : "translated",
             "value" : "删除成功！"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除成功！"
+          }
         }
       }
     },
@@ -1432,6 +1672,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "不能删除，服务器至少需保留一个"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不能刪除，伺服器至少需保留一個"
           }
         }
       }
@@ -1468,6 +1714,12 @@
             "state" : "translated",
             "value" : "删除服务器"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除伺服器"
+          }
         }
       }
     },
@@ -1503,6 +1755,12 @@
             "state" : "translated",
             "value" : "查看服务端部署教程"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看伺服器端部署教學"
+          }
         }
       }
     },
@@ -1534,6 +1792,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://bark.day.app/#/deploy"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "https://bark.day.app/#/deploy"
@@ -1573,6 +1837,12 @@
             "state" : "translated",
             "value" : "设备未注册成功，推送服务暂不可用"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置未註冊成功，推播服務暫不可用"
+          }
         }
       }
     },
@@ -1607,6 +1877,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用文档"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用文件"
           }
         }
       }
@@ -1643,6 +1919,12 @@
             "state" : "translated",
             "value" : "文档与示例"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件與範例"
+          }
         }
       }
     },
@@ -1678,6 +1960,12 @@
             "state" : "translated",
             "value" : "查看推送参数和常见问题"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看推播參數和常見問題"
+          }
         }
       }
     },
@@ -1709,6 +1997,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://bark.day.app/#/?id=bark"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "https://bark.day.app/#/?id=bark"
@@ -1748,6 +2042,12 @@
             "state" : "translated",
             "value" : "捐赠"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "捐贈"
+          }
         }
       }
     },
@@ -1779,6 +2079,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🤝"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "🤝"
@@ -1818,6 +2124,12 @@
             "state" : "translated",
             "value" : "完成"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
         }
       }
     },
@@ -1853,6 +2165,12 @@
             "state" : "translated",
             "value" : "加密设置"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密設定"
+          }
         }
       }
     },
@@ -1884,6 +2202,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://bark.day.app/#/encryption"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "https://bark.day.app/#/encryption"
@@ -1923,6 +2247,12 @@
             "state" : "translated",
             "value" : "请输入%d位Iv"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請輸入%d位Iv"
+          }
         }
       }
     },
@@ -1957,6 +2287,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请输入%d位Key"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請輸入%d位Key"
           }
         }
       }
@@ -1993,6 +2329,12 @@
             "state" : "translated",
             "value" : "已过期"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已過期"
+          }
         }
       }
     },
@@ -2027,6 +2369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$d天后过期"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$d天後過期"
           }
         }
       }
@@ -2063,6 +2411,12 @@
             "state" : "translated",
             "value" : "%1$d小时后过期"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$d小時後過期"
+          }
         }
       }
     },
@@ -2097,6 +2451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$d分钟后过期"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$d分鐘後過期"
           }
         }
       }
@@ -2133,6 +2493,12 @@
             "state" : "translated",
             "value" : "%1$d月后过期"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$d月後過期"
+          }
         }
       }
     },
@@ -2167,6 +2533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$d秒后过期"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$d秒後過期"
           }
         }
       }
@@ -2203,6 +2575,12 @@
             "state" : "translated",
             "value" : "%1$d年后过期"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$d年後過期"
+          }
         }
       }
     },
@@ -2237,6 +2615,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导出"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯出"
           }
         }
       }
@@ -2273,6 +2657,12 @@
             "state" : "translated",
             "value" : "常见问题"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "常見問題"
+          }
         }
       }
     },
@@ -2304,6 +2694,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://bark.day.app/#/faq"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "https://bark.day.app/#/faq"
@@ -2343,6 +2739,12 @@
             "state" : "translated",
             "value" : "去开启"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "去開啟"
+          }
         }
       }
     },
@@ -2376,6 +2778,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "分组"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分組"
           }
         }
       }
@@ -2412,6 +2820,12 @@
             "state" : "translated",
             "value" : "分组 \"%@\" 已静音"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分組 \"%@\" 已靜音"
+          }
         }
       }
     },
@@ -2446,6 +2860,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "历史消息"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歷史訊息"
           }
         }
       }
@@ -2482,6 +2902,12 @@
             "state" : "translated",
             "value" : "图片"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "圖片"
+          }
         }
       }
     },
@@ -2516,6 +2942,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导入"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯入"
           }
         }
       }
@@ -2552,6 +2984,12 @@
             "state" : "translated",
             "value" : "信息"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "資訊"
+          }
         }
       }
     },
@@ -2586,6 +3024,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "填写的服务器无效，请重试!"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "填寫的伺服器無效，請重試!"
           }
         }
       }
@@ -2622,6 +3066,12 @@
             "state" : "translated",
             "value" : "输入的URL好像不对劲!"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入的URL好像不對勁!"
+          }
         }
       }
     },
@@ -2656,6 +3106,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "条消息"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "則訊息"
           }
         }
       }
@@ -2692,6 +3148,12 @@
             "state" : "translated",
             "value" : "IV 请随机生成，并放进 iv 参数一起发送。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IV 請隨機生成，並放進 iv 參數一起傳送。"
+          }
         }
       }
     },
@@ -2726,6 +3188,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "必须%d位"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "必須%d位"
           }
         }
       }
@@ -2762,6 +3230,12 @@
             "state" : "translated",
             "value" : "最近一小时"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近一小時"
+          }
         }
       }
     },
@@ -2797,6 +3271,12 @@
             "state" : "translated",
             "value" : "最近一个月"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近一個月"
+          }
         }
       }
     },
@@ -2828,6 +3308,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模式"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "模式"
@@ -2867,6 +3353,12 @@
             "state" : "translated",
             "value" : "更多"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更多"
+          }
         }
       }
     },
@@ -2898,6 +3390,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更多操作"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "更多操作"
@@ -2937,6 +3435,12 @@
             "state" : "translated",
             "value" : "10分钟内不再提醒此分组"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10分鐘內不再提醒此分組"
+          }
         }
       }
     },
@@ -2971,6 +3475,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1小时内不再提醒此分组"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1小時內不再提醒此分組"
           }
         }
       }
@@ -3007,6 +3517,12 @@
             "state" : "translated",
             "value" : "没有权限"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有權限"
+          }
         }
       }
     },
@@ -3041,6 +3557,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自定义推送图标（需iOS15或以上）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自訂推播圖示（需iOS15或以上）"
           }
         }
       }
@@ -3077,6 +3599,12 @@
             "state" : "translated",
             "value" : "发送测试前请先开启通知权限。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "傳送測試前請先開啟通知權限。"
+          }
         }
       }
     },
@@ -3111,6 +3639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "通知权限未开启"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知權限未開啟"
           }
         }
       }
@@ -3147,6 +3681,12 @@
             "state" : "translated",
             "value" : "需开启以接收消息推送"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需開啟以接收訊息推播"
+          }
         }
       }
     },
@@ -3181,6 +3721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "通知权限已开启"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知權限已開啟"
           }
         }
       }
@@ -3217,6 +3763,12 @@
             "state" : "translated",
             "value" : "现在可以正常接收消息推送"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在可以正常接收訊息推播"
+          }
         }
       }
     },
@@ -3251,6 +3803,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "推送铃声"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推播鈴聲"
           }
         }
       }
@@ -3287,6 +3845,12 @@
             "state" : "translated",
             "value" : "一次性捐赠"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一次性捐贈"
+          }
         }
       }
     },
@@ -3322,6 +3886,12 @@
             "state" : "translated",
             "value" : "OpenSSL 要求输入的 Key 和 IV 需使用十六进制编码。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenSSL 要求輸入的 Key 和 IV 需使用十六進位編碼。"
+          }
         }
       }
     },
@@ -3353,6 +3923,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "其他"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "其他"
@@ -3392,6 +3968,12 @@
             "state" : "translated",
             "value" : "https://bark.day.app/#/params"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://bark.day.app/#/params"
+          }
         }
       }
     },
@@ -3426,6 +4008,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请在 iPhone 的 Watch App 中开启通知"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在 iPhone 的 Watch App 中開啟通知"
           }
         }
       }
@@ -3462,6 +4050,12 @@
             "state" : "translated",
             "value" : "置顶"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "置頂"
+          }
         }
       }
     },
@@ -3496,6 +4090,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "隐私政策"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隱私政策"
           }
         }
       }
@@ -3532,6 +4132,12 @@
             "state" : "translated",
             "value" : "推送参数"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推播參數"
+          }
         }
       }
     },
@@ -3566,6 +4172,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "删除"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除"
           }
         }
       }
@@ -3602,6 +4214,12 @@
             "state" : "translated",
             "value" : "将永久删除并且无法恢复。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將永久刪除並且無法恢復。"
+          }
         }
       }
     },
@@ -3636,6 +4254,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重置失败"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重設失敗"
           }
         }
       }
@@ -3672,6 +4296,12 @@
             "state" : "translated",
             "value" : "重置失败，没有获取到 DeviceToken"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重設失敗，沒有取得 DeviceToken"
+          }
         }
       }
     },
@@ -3706,6 +4336,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重置或还原Key"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重設或還原Key"
           }
         }
       }
@@ -3742,6 +4378,12 @@
             "state" : "translated",
             "value" : "重置直接点确定，还原请先输入旧的Key"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重設直接點確定，還原請先輸入舊的Key"
+          }
         }
       }
     },
@@ -3776,6 +4418,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "不输入或输入旧的Key"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不輸入或輸入舊的Key"
           }
         }
       }
@@ -3812,6 +4460,12 @@
             "state" : "translated",
             "value" : "恢复订阅"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢復訂閱"
+          }
         }
       }
     },
@@ -3846,6 +4500,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "持续响铃"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "持續響鈴"
           }
         }
       }
@@ -3882,6 +4542,12 @@
             "state" : "translated",
             "value" : "重要警告铃声音量"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重要警告鈴聲音量"
+          }
         }
       }
     },
@@ -3916,6 +4582,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保存"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存"
           }
         }
       }
@@ -3952,6 +4624,12 @@
             "state" : "translated",
             "value" : "已保存到相册！"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已儲存到相簿！"
+          }
         }
       }
     },
@@ -3986,6 +4664,12 @@
             "state" : "translated",
             "value" : "发送推送到此设备"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "傳送推播到此裝置"
+          }
         }
       }
     },
@@ -4019,6 +4703,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "发送推送到其他设备"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "傳送推播到其他裝置"
           }
         }
       }
@@ -4055,6 +4745,12 @@
             "state" : "translated",
             "value" : "发送测试"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "傳送測試"
+          }
         }
       }
     },
@@ -4089,6 +4785,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "服务器地址"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "伺服器位址"
           }
         }
       }
@@ -4125,6 +4827,12 @@
             "state" : "translated",
             "value" : "服务器错误"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "伺服器錯誤"
+          }
         }
       }
     },
@@ -4159,6 +4867,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "输入服务器地址，例如: https://api.day.app"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入伺服器位址，例如: https://api.day.app"
           }
         }
       }
@@ -4195,6 +4909,12 @@
             "state" : "translated",
             "value" : "服务器列表"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "伺服器清單"
+          }
         }
       }
     },
@@ -4229,6 +4949,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "服务器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "伺服器"
           }
         }
       }
@@ -4265,6 +4991,12 @@
             "state" : "translated",
             "value" : "设为预览服务器"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設為預覽伺服器"
+          }
         }
       }
     },
@@ -4299,6 +5031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "设置服务器名称"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定伺服器名稱"
           }
         }
       }
@@ -4335,6 +5073,12 @@
             "state" : "translated",
             "value" : "设置成功！"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定成功！"
+          }
         }
       }
     },
@@ -4369,6 +5113,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定"
           }
         }
       }
@@ -4405,6 +5155,12 @@
             "state" : "translated",
             "value" : "折叠"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摺疊"
+          }
         }
       }
     },
@@ -4439,6 +5195,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "显示二维码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示 QR Code"
           }
         }
       }
@@ -4475,6 +5237,12 @@
             "state" : "translated",
             "value" : "铃声转换失败"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鈴聲轉換失敗"
+          }
         }
       }
     },
@@ -4509,6 +5277,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开源代码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開放原始碼"
           }
         }
       }
@@ -4545,6 +5319,12 @@
             "state" : "translated",
             "value" : "成功捐赠"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "成功捐贈"
+          }
         }
       }
     },
@@ -4579,6 +5359,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "从 iPhone 同步"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從 iPhone 同步"
           }
         }
       }
@@ -4615,6 +5401,12 @@
             "state" : "translated",
             "value" : "同步失败，请打开 iPhone 上的 Bark 后重试。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同步失敗，請開啟 iPhone 上的 Bark 後重試。"
+          }
         }
       }
     },
@@ -4649,6 +5441,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "测试推送发送失败: %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測試推播傳送失敗: %@"
           }
         }
       }
@@ -4685,6 +5483,12 @@
             "state" : "translated",
             "value" : "测试推送已发送"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測試推播已傳送"
+          }
         }
       }
     },
@@ -4719,6 +5523,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "谢谢你的慷慨支持"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "謝謝你的慷慨支持"
           }
         }
       }
@@ -4755,6 +5565,12 @@
             "state" : "translated",
             "value" : "%1$d小时前"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$d小時前"
+          }
         }
       }
     },
@@ -4789,6 +5605,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "刚刚"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剛剛"
           }
         }
       }
@@ -4825,6 +5647,12 @@
             "state" : "translated",
             "value" : "%1$d分钟前"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$d分鐘前"
+          }
         }
       }
     },
@@ -4860,6 +5688,12 @@
             "state" : "translated",
             "value" : "%1$d小时%2$d分钟前"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$d小時%2$d分鐘前"
+          }
         }
       }
     },
@@ -4891,6 +5725,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "今天"
@@ -4930,6 +5770,12 @@
             "state" : "translated",
             "value" : "昨天和今天"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "昨天和今天"
+          }
         }
       }
     },
@@ -4965,6 +5811,12 @@
             "state" : "translated",
             "value" : "切换"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切換"
+          }
         }
       }
     },
@@ -4995,6 +5847,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有效期（秒）"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "有效期（秒）"
@@ -5034,6 +5892,12 @@
             "state" : "translated",
             "value" : "未知"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知"
+          }
         }
       }
     },
@@ -5068,6 +5932,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "取消置顶"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消置頂"
           }
         }
       }
@@ -5104,6 +5974,12 @@
             "state" : "translated",
             "value" : "导入铃声"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯入鈴聲"
+          }
         }
       }
     },
@@ -5138,6 +6014,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导入的铃声时长不能超过 30 秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯入的鈴聲時長不能超過 30 秒"
           }
         }
       }
@@ -5174,6 +6056,12 @@
             "state" : "translated",
             "value" : "使用示例"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用範例"
+          }
         }
       }
     },
@@ -5209,6 +6097,12 @@
             "state" : "translated",
             "value" : "用户协议"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用者條款"
+          }
         }
       }
     },
@@ -5240,6 +6134,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "版本"
@@ -5279,6 +6179,12 @@
             "state" : "translated",
             "value" : "查看全部%d条消息"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看全部%d則訊息"
+          }
         }
       }
     },
@@ -5312,6 +6218,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择此小组件应显示的消息分组"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇此小元件應顯示的訊息分組"
           }
         }
       }
@@ -5348,6 +6260,12 @@
             "state" : "translated",
             "value" : "最近消息"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近訊息"
+          }
         }
       }
     },
@@ -5382,6 +6300,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "快速查看 Bark 历史中的最新消息。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "快速查看 Bark 歷史中的最新訊息。"
           }
         }
       }
@@ -5418,6 +6342,12 @@
             "state" : "translated",
             "value" : "当收到新推送时会显示在这里"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "當收到新推播時會顯示在這裡"
+          }
         }
       }
     },
@@ -5453,6 +6383,12 @@
             "state" : "translated",
             "value" : "无新消息"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無新訊息"
+          }
         }
       }
     },
@@ -5484,6 +6420,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部署已成功完成"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "部署已成功完成"
@@ -5523,6 +6465,12 @@
             "state" : "translated",
             "value" : "服务器"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "伺服器"
+          }
         }
       }
     },
@@ -5557,6 +6505,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "构建完成"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建置完成"
           }
         }
       }
