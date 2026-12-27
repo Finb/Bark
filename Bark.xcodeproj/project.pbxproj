@@ -1370,6 +1370,7 @@
 				tr,
 				ja,
 				it,
+				vi,
 			);
 			mainGroup = 0661A536204FDA4100965E4E;
 			packageReferences = (
