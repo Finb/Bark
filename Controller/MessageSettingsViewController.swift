@@ -178,6 +178,22 @@ class MessageSettingsViewController: BaseViewController<MessageSettingsViewModel
         
         let dataSource = RxTableViewSectionedReloadDataSource<SectionModel<MessageSettingSection, MessageSettingItem>> { _, tableView, _, item -> UITableViewCell in
             switch item {
+            case .notificationLinks:
+                let cell = UITableViewCell()
+                cell.selectionStyle = .none
+                cell.backgroundColor = BKColor.background.secondary
+                let toggle = UISwitch()
+                toggle.isOn = Settings.openNotificationLinksInApp
+                toggle.addAction(UIAction { [weak toggle] _ in
+                    guard let toggle else { return }
+                    Settings.openNotificationLinksInApp = toggle.isOn
+                }, for: .valueChanged)
+                let title = MessageSettingItem.notificationLinksTitle.localized
+                cell.textLabel?.text = title
+                cell.textLabel?.numberOfLines = 0
+                toggle.accessibilityLabel = title
+                cell.accessoryView = toggle
+                return cell
             case .label(let text):
                 if let cell = tableView.dequeueReusableCell(withIdentifier: "\(LabelCell.self)") as? LabelCell {
                     cell.textLabel?.text = text

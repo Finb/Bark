@@ -19,6 +19,15 @@ class BarkNavigationController: UINavigationController {
 }
 
 class BarkSnackbarController: SnackbarController {
+    private(set) var hasAppeared = false
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        guard !hasAppeared else { return }
+        hasAppeared = true
+        Client.shared.presentPendingNotificationLink()
+    }
+
     override var childForStatusBarStyle: UIViewController? {
         return self.rootViewController
     }

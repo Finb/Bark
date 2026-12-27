@@ -11,6 +11,22 @@ import RxSwift
 import UIKit
 import UserNotifications
 
+enum NotificationLinkRoute {
+    case inApp, universalLink, system
+
+    private enum WebScheme: String {
+        case http, https
+    }
+
+    init(url: URL, inApp: Bool = false) {
+        guard let scheme = url.scheme, WebScheme(rawValue: scheme.lowercased()) != nil else {
+            self = .system
+            return
+        }
+        self = inApp && url.host?.isEmpty == false ? .inApp : .universalLink
+    }
+}
+
 class Client: NSObject {
     static let shared = Client()
     override private init() {
@@ -69,16 +85,49 @@ class Client: NSObject {
         })
     }
     
-    func openUrl(url: URL) {
-        if ["http", "https"].contains(url.scheme?.lowercased() ?? "") {
+    @MainActor private var pendingNotificationLink: URL?
+
+    @MainActor
+    func openUrl(url: URL, inApp: Bool = false) {
+        switch NotificationLinkRoute(url: url, inApp: inApp) {
+        case .inApp:
+            pendingNotificationLink = url
+            presentPendingNotificationLink()
+        case .universalLink:
             UIApplication.shared.open(url, options: [UIApplication.OpenExternalURLOptionsKey.universalLinksOnly: true]) { success in
                 if !success {
                     // 打不开Universal Link时，则用 safari 打开
                     UIApplication.shared.open(url, options: [:], completionHandler: nil)
                 }
             }
-        } else {
+        case .system:
             UIApplication.shared.open(url, options: [:], completionHandler: nil)
         }
+    }
+
+    @MainActor
+    func presentPendingNotificationLink() {
+        guard let url = pendingNotificationLink,
+              let root = currentSnackbarController, root.hasAppeared,
+              root.view.window?.windowScene?.activationState == .foregroundActive else { return }
+
+        var presenter: UIViewController = root
+        while let presented = presenter.presentedViewController {
+            presenter = presented
+        }
+        if let transition = presenter.transitionCoordinator,
+           transition.animate(alongsideTransition: nil, completion: { _ in
+               DispatchQueue.main.async { self.presentPendingNotificationLink() }
+           }) {
+            return
+        }
+
+        pendingNotificationLink = nil
+        guard presenter.viewIfLoaded?.window != nil, !presenter.isBeingDismissed,
+              !(presenter is UIAlertController) else {
+            openUrl(url: url)
+            return
+        }
+        presenter.present(BarkSFSafariViewController(url: url), animated: true)
     }
 }
