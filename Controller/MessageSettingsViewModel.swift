@@ -210,7 +210,7 @@ class MessageSettingsViewModel: ViewModel, ViewModelType {
 }
 
 enum MessageSettingItem {
-    static let notificationLinksTitle = "openNotificationLinksInApp"
+    static let notificationLinksTitle = "Open push links in Bark"
     case notificationLinks
     // 普通标题标签
     case label(text: String)

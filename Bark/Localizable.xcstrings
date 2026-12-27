@@ -4465,7 +4465,7 @@
         }
       }
     },
-    "openNotificationLinksInApp" : {
+    "Open push links in Bark" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
