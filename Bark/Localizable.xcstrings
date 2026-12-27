@@ -5890,7 +5890,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trạng thái không xác định"
+            "value" : "Chưa rõ"
           }
         },
         "zh-Hans" : {
@@ -6340,7 +6340,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thông báo mới sẽ xuất hiện tại đây khi bạn nhận được"
+            "value" : "Tin mới sẽ hiện ở đây."
           }
         },
         "zh-Hans" : {
@@ -6381,7 +6381,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Không có tin nhắn mới"
+            "value" : "Chưa có tin"
           }
         },
         "zh-Hans" : {
