@@ -13,5 +13,6 @@ import SwiftUI
 struct BarkWidgetBundle: WidgetBundle {
     var body: some Widget {
         RecentMessagesWidget()
+        BarkLiveActivityWidget()
     }
 }

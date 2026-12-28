@@ -113,6 +113,11 @@
 		066B10012F73F00100C4680E /* WidgetHistoryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 066B10002F73F00100C4680E /* WidgetHistoryModels.swift */; };
 		066B10022F73F00200C4680E /* WidgetHistoryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 066B10002F73F00100C4680E /* WidgetHistoryModels.swift */; };
 		066B10032F73F00300C4680E /* WidgetHistoryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 066B10002F73F00100C4680E /* WidgetHistoryModels.swift */; };
+		07AE00052F9A000100C4680E /* LiveActivityContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AE00012F9A000100C4680E /* LiveActivityContent.swift */; };
+		07AE00062F9A000100C4680E /* LiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AE00022F9A000100C4680E /* LiveActivityAttributes.swift */; };
+		07AE00072F9A000100C4680E /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AE00032F9A000100C4680E /* LiveActivityManager.swift */; };
+		07AE00082F9A000100C4680E /* LiveActivityContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AE00012F9A000100C4680E /* LiveActivityContent.swift */; };
+		07AE00092F9A000100C4680E /* LiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AE00022F9A000100C4680E /* LiveActivityAttributes.swift */; };
 		066DF4822D2D31A60092B04E /* MessageDeleteTimeRange.swift in Sources */ = {isa = PBXBuildFile; fileRef = 066DF4812D2D31A30092B04E /* MessageDeleteTimeRange.swift */; };
 		066E0C8C2BB6AC9A00873838 /* AddSoundCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 066E0C8B2BB6AC9A00873838 /* AddSoundCell.swift */; };
 		0672CB06256903F700570C9D /* MessageListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0672CB05256903F700570C9D /* MessageListViewModel.swift */; };
@@ -470,6 +475,9 @@
 		06697FED2F70ED9600C4680E /* WidgetHistorySnapshotStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetHistorySnapshotStore.swift; sourceTree = "<group>"; };
 		06697FF52F70ED9600C4680E /* WidgetHistorySnapshotSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetHistorySnapshotSupport.swift; sourceTree = "<group>"; };
 		066B10002F73F00100C4680E /* WidgetHistoryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetHistoryModels.swift; sourceTree = "<group>"; };
+		07AE00012F9A000100C4680E /* LiveActivityContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityContent.swift; sourceTree = "<group>"; };
+		07AE00022F9A000100C4680E /* LiveActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityAttributes.swift; sourceTree = "<group>"; };
+		07AE00032F9A000100C4680E /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
 		066DF4812D2D31A30092B04E /* MessageDeleteTimeRange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageDeleteTimeRange.swift; sourceTree = "<group>"; };
 		066E0C8B2BB6AC9A00873838 /* AddSoundCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddSoundCell.swift; sourceTree = "<group>"; };
 		0672CB05256903F700570C9D /* MessageListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageListViewModel.swift; sourceTree = "<group>"; };
@@ -929,6 +937,7 @@
 				066B10002F73F00100C4680E /* WidgetHistoryModels.swift */,
 				06697FED2F70ED9600C4680E /* WidgetHistorySnapshotStore.swift */,
 				06697FF52F70ED9600C4680E /* WidgetHistorySnapshotSupport.swift */,
+				07AE00042F9A000100C4680E /* LiveActivity */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -941,6 +950,16 @@
 				0637FA7B20E0930E00E80174 /* BarkApi.swift */,
 			);
 			path = Moya;
+			sourceTree = "<group>";
+		};
+		07AE00042F9A000100C4680E /* LiveActivity */ = {
+			isa = PBXGroup;
+			children = (
+				07AE00012F9A000100C4680E /* LiveActivityContent.swift */,
+				07AE00022F9A000100C4680E /* LiveActivityAttributes.swift */,
+				07AE00032F9A000100C4680E /* LiveActivityManager.swift */,
+			);
+			path = LiveActivity;
 			sourceTree = "<group>";
 		};
 		0661A536204FDA4100965E4E = {
@@ -1874,6 +1893,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				07AE00052F9A000100C4680E /* LiveActivityContent.swift in Sources */,
+				07AE00062F9A000100C4680E /* LiveActivityAttributes.swift in Sources */,
+				07AE00072F9A000100C4680E /* LiveActivityManager.swift in Sources */,
 				062218542F741C91003E2DA0 /* MessageImageCleaner.swift in Sources */,
 				062218562F741C91003E2DA0 /* MessageDeletionCoordinator.swift in Sources */,
 				0635A8072CE4883A0027E00F /* DonateCell.swift in Sources */,
@@ -1996,6 +2018,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				07AE00082F9A000100C4680E /* LiveActivityContent.swift in Sources */,
+				07AE00092F9A000100C4680E /* LiveActivityAttributes.swift in Sources */,
 				066B10032F73F00300C4680E /* WidgetHistoryModels.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

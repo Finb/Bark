@@ -57,6 +57,12 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     @discardableResult
     func handle(url: URL) -> Bool {
+        if #available(iOS 16.1, *) {
+            if LiveActivityManager.shared.handle(url: url) {
+                return true
+            }
+        }
+
         if handleWidgetDeepLink(url) {
             return true
         }

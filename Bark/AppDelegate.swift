@@ -22,6 +22,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         setupRealm()
 
         WatchSyncManager.shared.activate()
+        if #available(iOS 16.1, *) {
+            LiveActivityManager.shared.start()
+        }
         
         SVProgressHUD.setMinimumDismissTimeInterval(1.5)
         
@@ -95,6 +98,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
 
         // 注册设备
         ServerManager.shared.syncAllServers()
+        if #available(iOS 16.1, *) {
+            LiveActivityManager.shared.resync()
+        }
+    }
+
+    func applicationDidBecomeActive(_ application: UIApplication) {
+        if #available(iOS 16.1, *) {
+            LiveActivityManager.shared.resync()
+        }
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
