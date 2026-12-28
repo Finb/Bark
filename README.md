@@ -85,6 +85,44 @@ https://api.day.app/yourkey/criticalAlert?level=critical
 Critical alerts will ignore silent and do not disturb modes, always playing the notification sound and displaying on the screen.
 ```
 
+## Live Activity (Lock Screen / Dynamic Island)
+
+This fork adds iOS Live Activity support (ActivityKit + Widget extension): a self-hosted
+bark-server starts / updates / ends activities through APNs `liveactivity` pushes. Four styles:
+
+| style | Description |
+| --- | --- |
+| `progress` | title + subtitle + progress bar + percentage (`progress` 0–1) |
+| `timer` | large timer: `startAt` counts up, `endAt` counts down, both = interval |
+| `text` | emoji + two lines (`title` / `subtitle`) |
+| `countdown` | auto-updating remaining time (requires `endAt`), shows "已结束" at zero |
+
+Server endpoints (bark-server fork):
+
+```sh
+curl -X POST http://127.0.0.1:8080/live/start -H 'Content-Type: application/json' \
+  -d '{"device_key":"<key>","style":"progress","title":"Uploading","subtitle":"3 / 10","progress":0.3}'
+curl -X POST http://127.0.0.1:8080/live/update -H 'Content-Type: application/json' \
+  -d '{"device_key":"<key>","title":"Uploading","subtitle":"7 / 10","progress":0.7}'
+curl -X POST http://127.0.0.1:8080/live/end -H 'Content-Type: application/json' \
+  -d '{"device_key":"<key>","title":"Done","subtitle":"10 / 10","progress":1}'
+```
+
+APNs config: the Auth Key (`.p8`), Key ID and Team ID are constants in bark-server
+(`apns/apns_certs.go` `apnsPrivateKey`, `apns/apns.go` `keyID` / `teamID`); the Bundle ID is set
+with `--live-bundle-id` (or `BARK_LIVE_BUNDLE_ID`, default `me.fin.bark`), APNs topic
+`<bundleID>.push-type.liveactivity`.
+
+Build & test: `pod install`, then
+`xcodebuild -workspace Bark.xcworkspace -scheme Bark -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build`
+(requires the iOS simulator runtime installed in Xcode). Verified static checks on this machine:
+logic self-check
+`swiftc Common/LiveActivity/LiveActivityContent.swift Tools/LiveActivityCheck/main.swift -o /tmp/live-activity-check && /tmp/live-activity-check`,
+plus `swiftc -typecheck` of `Common/LiveActivity/*.swift` and `Widget/LiveActivity*.swift` against the iOS simulator SDK.
+
+See the [Live Activity docs](docs/en-us/live-activity.md) for APNs configuration, field reference,
+iOS 17.2+ limitations and local build/test instructions.
+
 ## Others
 - [Browser Extension](https://github.com/ij369/bark-sender)
 - [Online Scheduled Sending](https://api.ihint.me/bark.html)

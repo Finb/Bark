@@ -25,6 +25,7 @@ APP在维持期间，不会有任何形式的收费功能与广告，各位彦�
 - **App**
   - [使用教程](/tutorial)
   - [请求参数](/params)
+  - [Live Activity](/live-activity)
   - [推送加密](/encryption)
   - [常见问题](/faq)
 - **服务端**

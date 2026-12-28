@@ -86,6 +86,43 @@ https://api.day.app/yourkey/时效性通知?level=critical
 
 重要警告会忽略静音和勿扰模式，始终播放通知声音并在屏幕上显示。
 ```
+## Live Activity（灵动岛 / 锁屏实时活动）
+
+本 fork 新增 iOS Live Activity 支持（ActivityKit + Widget 扩展），由自建 bark-server 通过
+APNs `liveactivity` 推送远程启动 / 更新 / 结束，内置 4 种样式：
+
+| style | 说明 |
+| --- | --- |
+| `progress` | 标题 + 副标题 + 进度条 + 百分比（`progress` 0–1） |
+| `timer` | 大号计时器，`startAt` 正计时 / `endAt` 倒计时 / 两者区间 |
+| `text` | emoji + 两行文字（`title` / `subtitle`） |
+| `countdown` | 剩余时间自动倒数（必填 `endAt`），到 0 显示「已结束」 |
+
+服务端接口（bark-server fork）：
+
+```sh
+# 启动（iOS 17.2+ push-to-start）
+curl -X POST http://127.0.0.1:8080/live/start -H 'Content-Type: application/json' \
+  -d '{"device_key":"<key>","style":"progress","title":"上传中","subtitle":"3 / 10","progress":0.3}'
+# 更新
+curl -X POST http://127.0.0.1:8080/live/update -H 'Content-Type: application/json' \
+  -d '{"device_key":"<key>","title":"上传中","subtitle":"7 / 10","progress":0.7}'
+# 结束
+curl -X POST http://127.0.0.1:8080/live/end -H 'Content-Type: application/json' \
+  -d '{"device_key":"<key>","title":"完成","subtitle":"10 / 10","progress":1}'
+```
+
+APNs 配置：Auth Key（`.p8`）、Key ID、Team ID 写在 bark-server 的 `apns/apns_certs.go`
+（`apnsPrivateKey`）与 `apns/apns.go`（`keyID` / `teamID`）；Bundle ID 用 `--live-bundle-id`
+（或 `BARK_LIVE_BUNDLE_ID`）配置，默认 `me.fin.bark`，APNs topic 为
+`<bundleID>.push-type.liveactivity`。
+
+构建与测试：`pod install` → 完整编译 `xcodebuild -workspace Bark.xcworkspace -scheme Bark -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build`（需先在 Xcode 安装 iOS 模拟器运行时）；
+本机已验证的静态检查：逻辑自检 `swiftc Common/LiveActivity/LiveActivityContent.swift Tools/LiveActivityCheck/main.swift -o /tmp/live-activity-check && /tmp/live-activity-check`，
+以及用 iOS 模拟器 SDK 对 `Common/LiveActivity/*.swift` + `Widget/LiveActivity*.swift` 做 `swiftc -typecheck`。
+
+详见 [Live Activity 文档](docs/live-activity.md)（含 APNs 配置、字段说明、iOS 17.2+ 限制与本地构建/测试）。
+
 ## 其他
 - [浏览器扩展](https://github.com/ij369/bark-sender)
 - [在线定时发送](https://api.ihint.me/bark.html)

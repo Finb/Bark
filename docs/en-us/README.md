@@ -25,6 +25,7 @@ Sponsors：[https://github.com/sponsors/Finb](https://github.com/sponsors/Finb)
 - **App**
   - [Tutorial](/en-us/tutorial)
   - [Parameters](/en-us/params)
+  - [Live Activity](/en-us/live-activity)
   - [Encryption](/en-us/encryption)  
   - [FAQs](/en-us/faq)
 - **Server**
