@@ -34,7 +34,7 @@ struct LiveActivityLockScreenView: View {
             }
         }
         .padding(.horizontal, isAdaptiveProgress ? 12 : 14)
-        .padding(.vertical, 10)
+        .padding(.vertical, isAdaptiveProgress ? 12 : 10)
         .frame(height: isAdaptiveProgress ? nil : 112)
         .frame(maxWidth: .infinity, alignment: .leading)
         .opacity(isStale ? 0.6 : 1)
@@ -43,7 +43,13 @@ struct LiveActivityLockScreenView: View {
     private var progressLayout: some View {
         HStack(alignment: .center, spacing: 10) {
             ZStack {
-                CircularProgressView(progress: state.clampedProgress, size: 40)
+                CircularProgressView(
+                    progress: state.clampedProgress,
+                    size: 40,
+                    lineWidthOverride: 4,
+                    usesGradient: true,
+                    trackColor: Color.white.opacity(0.20)
+                )
                 if let emoji = state.emoji, !emoji.isEmpty {
                     Text(emoji)
                         .font(.system(size: 18))
@@ -55,24 +61,24 @@ struct LiveActivityLockScreenView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(state.title ?? "")
                     .font(.system(size: 17, weight: .bold))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(Color.white)
                     .lineLimit(1)
                     .truncationMode(.tail)
                 if let subtitle = state.subtitle, !subtitle.isEmpty {
                     Text(subtitle)
                         .font(.system(size: 13))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.white.opacity(0.55))
                         .lineLimit(1)
                         .truncationMode(.tail)
                 }
             }
 
-            Spacer(minLength: 6)
+            Spacer(minLength: 8)
 
             Text(state.progressText)
-                .font(.system(size: 17, weight: .semibold, design: .rounded))
+                .font(.system(size: 22, weight: .semibold, design: .rounded))
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.white)
                 .lineLimit(1)
                 .fixedSize()
         }
@@ -217,21 +223,43 @@ struct ProgressBarView: View {
 struct CircularProgressView: View {
     let progress: Double
     var size: CGFloat = 18
+    var lineWidthOverride: CGFloat? = nil
+    var usesGradient: Bool = false
+    var trackColor: Color = Color.secondary.opacity(0.3)
 
     private var clamped: Double {
         progress.isFinite ? min(1, max(0, progress)) : 0
     }
 
+    private var strokeWidth: CGFloat {
+        lineWidthOverride ?? max(2, size * 0.14)
+    }
+
+    private var fillStyle: AnyShapeStyle {
+        if usesGradient {
+            return AnyShapeStyle(
+                LinearGradient(
+                    colors: [
+                        Color(red: 0x2A / 255.0, green: 0x78 / 255.0, blue: 0xF2 / 255.0),
+                        Color(red: 0x5B / 255.0, green: 0x9D / 255.0, blue: 0xFF / 255.0)
+                    ],
+                    startPoint: .leading,
+                    endPoint: .trailing
+                )
+            )
+        }
+        return AnyShapeStyle(LiveActivityTheme.accent)
+    }
+
     var body: some View {
-        let lineWidth = max(2, size * 0.14)
         ZStack {
             Circle()
-                .stroke(Color.secondary.opacity(0.3), lineWidth: lineWidth)
+                .stroke(trackColor, lineWidth: strokeWidth)
             Circle()
                 .trim(from: 0, to: clamped)
                 .stroke(
-                    LiveActivityTheme.accent,
-                    style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
+                    fillStyle,
+                    style: StrokeStyle(lineWidth: strokeWidth, lineCap: .round)
                 )
                 .rotationEffect(.degrees(-90))
         }
