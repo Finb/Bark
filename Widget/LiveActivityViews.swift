@@ -41,34 +41,40 @@ struct LiveActivityLockScreenView: View {
     }
 
     private var progressLayout: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
+        HStack(alignment: .center, spacing: 10) {
+            ZStack {
+                CircularProgressView(progress: state.clampedProgress, size: 40)
                 if let emoji = state.emoji, !emoji.isEmpty {
                     Text(emoji)
-                        .font(.system(size: 20))
+                        .font(.system(size: 18))
                         .fixedSize()
                 }
+            }
+            .frame(width: 40, height: 40)
+
+            VStack(alignment: .leading, spacing: 2) {
                 Text(state.title ?? "")
                     .font(.system(size: 17, weight: .bold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
                     .truncationMode(.tail)
-                Spacer(minLength: 6)
-                Text(state.progressText)
-                    .font(.system(size: 17, weight: .semibold, design: .rounded))
-                    .monospacedDigit()
-                    .foregroundStyle(.secondary)
-            }
-            VStack(alignment: .leading, spacing: 2) {
                 if let subtitle = state.subtitle, !subtitle.isEmpty {
                     Text(subtitle)
-                        .font(.system(size: 12))
+                        .font(.system(size: 13))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                         .truncationMode(.tail)
                 }
-                ProgressBarView(progress: state.clampedProgress, height: 8, usesGradient: true)
             }
+
+            Spacer(minLength: 6)
+
+            Text(state.progressText)
+                .font(.system(size: 17, weight: .semibold, design: .rounded))
+                .monospacedDigit()
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .fixedSize()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
