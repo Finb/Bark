@@ -16,21 +16,61 @@ struct LiveActivityLockScreenView: View {
         attributes.resolvedStyle
     }
 
+    /// progress 锁屏卡按内容自适应高度（设计师规格：无 subtitle 约 56pt，带 subtitle 约 72pt，均 <= 80pt）
+    private var isAdaptiveProgress: Bool {
+        !isStale && style == .progress
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        Group {
             if isStale {
                 staleContent
             } else if style == .text {
                 textLayout
+            } else if style == .progress {
+                progressLayout
             } else {
                 standardLayout
             }
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, isAdaptiveProgress ? 12 : 14)
         .padding(.vertical, 10)
-        .frame(height: 112)
+        .frame(height: isAdaptiveProgress ? nil : 112)
         .frame(maxWidth: .infinity, alignment: .leading)
         .opacity(isStale ? 0.6 : 1)
+    }
+
+    private var progressLayout: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                if let emoji = state.emoji, !emoji.isEmpty {
+                    Text(emoji)
+                        .font(.system(size: 20))
+                        .fixedSize()
+                }
+                Text(state.title ?? "")
+                    .font(.system(size: 17, weight: .bold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                Spacer(minLength: 6)
+                Text(state.progressText)
+                    .font(.system(size: 17, weight: .semibold, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                if let subtitle = state.subtitle, !subtitle.isEmpty {
+                    Text(subtitle)
+                        .font(.system(size: 12))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                }
+                ProgressBarView(progress: state.clampedProgress, height: 8, usesGradient: true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var staleContent: some View {
@@ -59,20 +99,11 @@ struct LiveActivityLockScreenView: View {
     @ViewBuilder
     private var progressOrTimeVisual: some View {
         switch style {
-        case .progress:
-            HStack(spacing: 8) {
-                ProgressBarView(progress: state.clampedProgress)
-                Text(state.progressText)
-                    .font(.system(size: 11, weight: .semibold, design: .rounded))
-                    .monospacedDigit()
-                    .foregroundStyle(.secondary)
-                    .frame(minWidth: 32, alignment: .trailing)
-            }
         case .timer:
             TimerTextView(state: state)
         case .countdown:
             CountdownTextView(state: state)
-        case .text:
+        case .progress, .text:
             EmptyView()
         }
     }
@@ -145,6 +176,21 @@ struct LiveActivityExpandedBottomView: View {
 
 struct ProgressBarView: View {
     let progress: Double
+    var height: CGFloat = 6
+    var usesGradient: Bool = false
+
+    private var fillStyle: AnyShapeStyle {
+        if usesGradient {
+            return AnyShapeStyle(
+                LinearGradient(
+                    colors: [LiveActivityTheme.accent, LiveActivityTheme.accent.opacity(0.75)],
+                    startPoint: .leading,
+                    endPoint: .trailing
+                )
+            )
+        }
+        return AnyShapeStyle(LiveActivityTheme.accent)
+    }
 
     var body: some View {
         let clamped = progress.isFinite ? min(1, max(0, progress)) : 0
@@ -153,11 +199,11 @@ struct ProgressBarView: View {
                 Capsule()
                     .fill(Color.secondary.opacity(0.22))
                 Capsule()
-                    .fill(LiveActivityTheme.accent)
+                    .fill(fillStyle)
                     .frame(width: clamped * geometry.size.width)
             }
         }
-        .frame(height: 6)
+        .frame(height: height)
         .frame(maxWidth: .infinity)
     }
 }
