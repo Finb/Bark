@@ -1,0 +1,5 @@
+"Read the latest notification from ${applicationName}" = "${applicationName} の最新通知を読み上げて";
+"Read my latest ${applicationName} notification" = "${applicationName} の最新の通知を読み上げて";
+"What's the latest ${applicationName} notification" = "${applicationName} の最新通知は何ですか";
+"Check the latest ${applicationName} notification" = "${applicationName} の最新通知を確認して";
+"Tell me the latest ${applicationName} notification" = "${applicationName} の最新通知を教えて";

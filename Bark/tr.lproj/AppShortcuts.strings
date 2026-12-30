@@ -1,0 +1,5 @@
+"Read the latest notification from ${applicationName}" = "${applicationName} uygulamasından en son bildirimi oku";
+"Read my latest ${applicationName} notification" = "En son ${applicationName} bildirimimi oku";
+"What's the latest ${applicationName} notification" = "En son ${applicationName} bildirimi nedir";
+"Check the latest ${applicationName} notification" = "Son ${applicationName} bildirimini kontrol et";
+"Tell me the latest ${applicationName} notification" = "En son ${applicationName} bildirimini söyle";

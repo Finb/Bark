@@ -1,0 +1,5 @@
+"Read the latest notification from ${applicationName}" = "用 ${applicationName} 朗讀最新通知";
+"Read my latest ${applicationName} notification" = "朗讀 ${applicationName} 最新通知";
+"What's the latest ${applicationName} notification" = "${applicationName} 最新通知是什麼";
+"Check the latest ${applicationName} notification" = "查看 ${applicationName} 最新通知";
+"Tell me the latest ${applicationName} notification" = "用 ${applicationName} 讀一下最新通知";

@@ -230,6 +230,10 @@
 		06EF49152D682A99008B91D2 /* PushResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06EF49142D682A96008B91D2 /* PushResponse.swift */; };
 		06EF49172D682AC4008B91D2 /* OptionsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06EF49162D682AC3008B91D2 /* OptionsProvider.swift */; };
 		06EF49192D682B3B008B91D2 /* PushToOtherIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06EF49182D682B34008B91D2 /* PushToOtherIntent.swift */; };
+		0A0000020000000000000001 /* ReadNotificationIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000010000000000000001 /* ReadNotificationIntents.swift */; };
+		0A0000020000000000000002 /* BarkAppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000010000000000000002 /* BarkAppShortcuts.swift */; };
+		0A0000020000000000000003 /* AppShortcuts.strings in Resources */ = {isa = PBXBuildFile; fileRef = 0A0000010000000000000003 /* AppShortcuts.strings */; };
+		0A0000020000000000000004 /* NotificationReadingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000010000000000000004 /* NotificationReadingTests.swift */; };
 		06F08EA429B098DD006AB9CA /* CryptoSettingManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06F08EA329B098DD006AB9CA /* CryptoSettingManager.swift */; };
 		06F08EA529B1DDA7006AB9CA /* Algorithm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 061894C629A75BEA00E001C2 /* Algorithm.swift */; };
 		06F08EA729B1DDFE006AB9CA /* Error+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06F08EA629B1DDFE006AB9CA /* Error+Extension.swift */; };
@@ -550,6 +554,16 @@
 		06EF49142D682A96008B91D2 /* PushResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushResponse.swift; sourceTree = "<group>"; };
 		06EF49162D682AC3008B91D2 /* OptionsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionsProvider.swift; sourceTree = "<group>"; };
 		06EF49182D682B34008B91D2 /* PushToOtherIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushToOtherIntent.swift; sourceTree = "<group>"; };
+		0A0000010000000000000001 /* ReadNotificationIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadNotificationIntents.swift; sourceTree = "<group>"; };
+		0A0000010000000000000002 /* BarkAppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarkAppShortcuts.swift; sourceTree = "<group>"; };
+		0A0000010000000000000005 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		0A0000010000000000000008 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		0A0000010000000000000009 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		0A000001000000000000000A /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		0A000001000000000000000B /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		0A0000010000000000000006 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/AppShortcuts.strings"; sourceTree = "<group>"; };
+		0A0000010000000000000007 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/AppShortcuts.strings"; sourceTree = "<group>"; };
+		0A0000010000000000000004 /* NotificationReadingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationReadingTests.swift; sourceTree = "<group>"; };
 		06F08EA329B098DD006AB9CA /* CryptoSettingManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoSettingManager.swift; sourceTree = "<group>"; };
 		06F08EA629B1DDFE006AB9CA /* Error+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Error+Extension.swift"; sourceTree = "<group>"; };
 		06F08EAE29B5D9FF006AB9CA /* HUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUD.swift; sourceTree = "<group>"; };
@@ -990,6 +1004,7 @@
 				0661A54B204FDA4100965E4E /* LaunchScreen.storyboard */,
 				0661A54E204FDA4100965E4E /* Info.plist */,
 				065752C02CB6844A001426D8 /* Localizable.xcstrings */,
+				0A0000010000000000000003 /* AppShortcuts.strings */,
 			);
 			path = Bark;
 			sourceTree = "<group>";
@@ -1061,6 +1076,7 @@
 				06EE1FD226843E9300586708 /* BarkTests.swift */,
 				06EE1FD426843E9300586708 /* Info.plist */,
 				068A4B952D2E11CD00982449 /* MessageDeleteTimeRangeTest.swift */,
+				0A0000010000000000000004 /* NotificationReadingTests.swift */,
 			);
 			path = BarkTests;
 			sourceTree = "<group>";
@@ -1072,6 +1088,8 @@
 				06EF49142D682A96008B91D2 /* PushResponse.swift */,
 				06E62C102D670F5D004DC82B /* PushToCurrentIntent.swift */,
 				06EF49182D682B34008B91D2 /* PushToOtherIntent.swift */,
+				0A0000010000000000000001 /* ReadNotificationIntents.swift */,
+				0A0000010000000000000002 /* BarkAppShortcuts.swift */,
 			);
 			path = Intents;
 			sourceTree = "<group>";
@@ -1427,6 +1445,7 @@
 				06320525250B6DD4001561EC /* suspense.caf in Resources */,
 				06320529250B6DD4001561EC /* spell.caf in Resources */,
 				065752C12CB6844A001426D8 /* Localizable.xcstrings in Resources */,
+				0A0000020000000000000003 /* AppShortcuts.strings in Resources */,
 				0632051D250B6DD4001561EC /* anticipate.caf in Resources */,
 				06320521250B6DD4001561EC /* multiwayinvitation.caf in Resources */,
 				06BBB8CE2567B8E60076F63E /* silence.caf in Resources */,
@@ -1989,6 +2008,8 @@
 				066B10012F73F00100C4680E /* WidgetHistoryModels.swift in Sources */,
 				06697FF02F70ED9600C4680E /* WidgetHistorySnapshotStore.swift in Sources */,
 				06697FF42F70ED9600C4680E /* WidgetHistorySnapshotSupport.swift in Sources */,
+				0A0000020000000000000001 /* ReadNotificationIntents.swift in Sources */,
+				0A0000020000000000000002 /* BarkAppShortcuts.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2041,6 +2062,7 @@
 			files = (
 				068A4B962D2E11CD00982449 /* MessageDeleteTimeRangeTest.swift in Sources */,
 				06EE1FD326843E9300586708 /* BarkTests.swift in Sources */,
+				0A0000020000000000000004 /* NotificationReadingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2113,6 +2135,20 @@
 				0661A54C204FDA4100965E4E /* Base */,
 			);
 			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		0A0000010000000000000003 /* AppShortcuts.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				0A0000010000000000000005 /* en */,
+				0A0000010000000000000008 /* it */,
+				0A0000010000000000000009 /* ja */,
+				0A000001000000000000000A /* tr */,
+				0A000001000000000000000B /* vi */,
+				0A0000010000000000000006 /* zh-Hans */,
+				0A0000010000000000000007 /* zh-Hant */,
+			);
+			name = AppShortcuts.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
