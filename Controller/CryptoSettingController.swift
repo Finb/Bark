@@ -21,6 +21,16 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
         textField.placeholder = "enterKey".localized(with: 16)
         return textField
     }()
+    
+    let closeButton: BKButton = {
+        let closeButton = BKButton()
+        closeButton.setImage(UIImage(named: "baseline_keyboard_arrow_down_black_24pt")?.withRenderingMode(.alwaysTemplate), for: .normal)
+        closeButton.frame = CGRect(x: 0, y: 0, width: 40, height: 40)
+        closeButton.hitTestSlop = UIEdgeInsets(top: -10, left: -10, bottom: -10, right: -10)
+        closeButton.tintColor = BKColor.grey.darken4
+        closeButton.accessibilityLabel = "close".localized
+        return closeButton
+    }()
 
     let doneButton: BKButton = {
         let btn = BKButton()
@@ -56,19 +66,16 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
 
     override func makeUI() {
         self.title = "encryptionSettings".localized
+        
+        self.navigationItem.setLeftBarButtonItem(item: UIBarButtonItem(customView: closeButton))
         self.navigationItem.setRightBarButtonItem(item: UIBarButtonItem(customView: doneButton))
-
-        // Key 不完整时无法点击完成，提供取消按钮，不保存直接退出
-        let cancelItem = UIBarButtonItem(title: "Cancel".localized, style: .plain, target: self, action: #selector(cancel))
-        cancelItem.tintColor = BKColor.grey.darken4
-        self.navigationItem.setLeftBarButtonItem(item: cancelItem)
-
+        
         self.view.addSubview(scrollView)
         scrollView.snp.makeConstraints { make in
             make.top.bottom.equalToSuperview()
             make.left.right.equalTo(self.view.safeAreaLayoutGuide)
         }
-
+        
         func getTitleLabel(title: String) -> UILabel {
             let label = UILabel()
             label.font = UIFont.preferredFont(ofSize: 14)
@@ -77,28 +84,28 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
             label.text = title
             return label
         }
-
+        
         let algorithmLabel = getTitleLabel(title: "algorithm".localized)
         let modeLabel = getTitleLabel(title: "mode".localized)
         let paddingLabel = getTitleLabel(title: "Padding")
         let keyLabel = getTitleLabel(title: "Key")
-
+        
         self.scrollView.addSubview(algorithmLabel)
         self.scrollView.addSubview(algorithmFeild)
-
+        
         self.scrollView.addSubview(modeLabel)
         self.scrollView.addSubview(modeFeild)
-
+        
         self.scrollView.addSubview(paddingLabel)
         self.scrollView.addSubview(paddingField)
-
+        
         self.scrollView.addSubview(keyLabel)
         self.scrollView.addSubview(keyTextField)
-
+        
         self.scrollView.addSubview(copyButton)
-
+        
         self.view.backgroundColor = UIColor.white
-
+        
         algorithmLabel.snp.makeConstraints { make in
             make.top.equalTo(24)
             make.left.equalTo(24)
@@ -110,7 +117,7 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
             make.height.equalTo(45)
             make.width.equalToSuperview().offset(-40)
         }
-
+        
         modeLabel.snp.makeConstraints { make in
             make.top.equalTo(algorithmFeild.snp.bottom).offset(20)
             make.left.equalTo(algorithmLabel)
@@ -119,7 +126,7 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
             make.left.right.height.equalTo(algorithmFeild)
             make.top.equalTo(modeLabel.snp.bottom).offset(5)
         }
-
+        
         paddingLabel.snp.makeConstraints { make in
             make.top.equalTo(modeFeild.snp.bottom).offset(20)
             make.left.equalTo(algorithmLabel)
@@ -128,7 +135,7 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
             make.left.right.height.equalTo(modeFeild)
             make.top.equalTo(paddingLabel.snp.bottom).offset(5)
         }
-
+        
         keyLabel.snp.makeConstraints { make in
             make.top.equalTo(paddingField.snp.bottom).offset(20)
             make.left.equalTo(algorithmLabel)
@@ -137,7 +144,7 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
             make.left.right.height.equalTo(paddingField)
             make.top.equalTo(keyLabel.snp.bottom).offset(5)
         }
-
+        
         copyButton.snp.makeConstraints { make in
             make.left.equalTo(keyTextField)
             make.right.equalTo(keyTextField)
@@ -145,8 +152,11 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
             make.top.equalTo(keyTextField.snp.bottom).offset(25)
             make.bottom.equalToSuperview().offset(-20)
         }
-
+        
         self.view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(resign)))
+        closeButton.rx.tap.subscribe { [weak self] in
+            self?.dismiss(animated: true, completion: nil)
+        } onError: { _ in }.disposed(by: rx.disposeBag)
     }
 
     @objc func resign() {
