@@ -21,6 +21,33 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
         textField.placeholder = "enterKey".localized(with: 16)
         return textField
     }()
+
+    lazy var randomKeyButton: BKButton = {
+        let btn = BKButton()
+        btn.setTitle("randomKey".localized, for: .normal)
+        btn.setTitleColor(BKColor.lightBlue.darken3, for: .normal)
+        btn.titleLabel?.font = UIFont.preferredFont(ofSize: 14)
+        btn.titleLabel?.adjustsFontForContentSizeCategory = true
+        btn.addTarget(self, action: #selector(fillRandomKey), for: .touchUpInside)
+        return btn
+    }()
+
+    lazy var randomKeyAccessoryView: UIView = {
+        let leadingSpacing: CGFloat = 13
+        let trailingPadding: CGFloat = 16
+        let buttonWidth = ceil(randomKeyButton.titleLabel?.intrinsicContentSize.width ?? 0)
+
+        let container = UIView()
+        container.addSubview(randomKeyButton)
+        randomKeyButton.snp.makeConstraints { make in
+            make.leading.equalToSuperview().offset(leadingSpacing)
+            make.top.bottom.equalToSuperview()
+            make.trailing.equalToSuperview().inset(trailingPadding)
+            make.width.equalTo(buttonWidth)
+        }
+        container.frame = CGRect(x: 0, y: 0, width: leadingSpacing + buttonWidth + trailingPadding, height: 45)
+        return container
+    }()
     
     let closeButton: BKButton = {
         let closeButton = BKButton()
@@ -101,6 +128,8 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
         
         self.scrollView.addSubview(keyLabel)
         self.scrollView.addSubview(keyTextField)
+        keyTextField.rightView = randomKeyAccessoryView
+        keyTextField.rightViewMode = .always
         
         self.scrollView.addSubview(copyButton)
         
@@ -166,6 +195,13 @@ class CryptoSettingController: BaseViewController<CryptoSettingViewModel> {
     @objc func cancel() {
         self.view.endEditing(true)
         self.navigationController?.dismiss(animated: true)
+    }
+
+    @objc func fillRandomKey() {
+        guard let algorithm = Algorithm(rawValue: algorithmFeild.currentValue ?? "") else {
+            return
+        }
+        keyTextField.text = algorithm.randomKey()
     }
 
     override func viewDidLoad() {

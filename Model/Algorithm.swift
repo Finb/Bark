@@ -31,6 +31,12 @@ enum Algorithm: String {
             return 32
         }
     }
+
+    func randomKey() -> String {
+        let characters = Array("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789")
+        var generator = SystemRandomNumberGenerator()
+        return String((0..<keyLength).map { _ in characters.randomElement(using: &generator)! })
+    }
 }
 
 struct CryptoSettingFields: Codable {
