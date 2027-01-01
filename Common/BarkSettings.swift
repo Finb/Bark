@@ -20,6 +20,7 @@ enum BarkSettingKey: String {
     case currentServerId = "me.fin.bark.servers.currentServerId"
     
     case selectedViewControllerIndex = "me.fin.bark.selectedViewControllerIndex"
+    case openNotificationLinksInApp = "me.fin.bark.openNotificationLinksInApp"
 
     /// 已置顶的分组
     case pinnedGroups = "me.fin.bark.pinnedGroups"
@@ -28,6 +29,11 @@ enum BarkSettingKey: String {
 class BarkSettings: @unchecked Sendable {
     static let shared = BarkSettings()
     private init() {}
+
+    var openNotificationLinksInApp: Bool {
+        get { self[.openNotificationLinksInApp] ?? false }
+        set { self[.openNotificationLinksInApp] = newValue }
+    }
     
     subscript(key: String) -> String? {
         get {

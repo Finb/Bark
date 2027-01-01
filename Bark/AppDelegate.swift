@@ -137,7 +137,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         
         // 如果有 URL 直接打开
         if let url = try? (userInfo["url"] as? String)?.asURL() {
-            Client.shared.openUrl(url: url)
+            Client.shared.openUrl(url: url, inApp: Settings.openNotificationLinksInApp)
             return
         }
         

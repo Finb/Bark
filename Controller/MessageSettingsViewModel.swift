@@ -119,6 +119,7 @@ class MessageSettingsViewModel: ViewModel, ViewModelType {
             
             // 其他
             var otherSettings = [MessageSettingItem]()
+            otherSettings.append(.notificationLinks)
             otherSettings.append(.detail(
                 title: "faq".localized,
                 text: nil,
@@ -209,6 +210,8 @@ class MessageSettingsViewModel: ViewModel, ViewModelType {
 }
 
 enum MessageSettingItem {
+    static let notificationLinksTitle = "Open push links in Bark"
+    case notificationLinks
     // 普通标题标签
     case label(text: String)
     // 默认保存

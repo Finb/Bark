@@ -39,6 +39,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
     }
 
+    func sceneDidBecomeActive(_ scene: UIScene) {
+        Client.shared.presentPendingNotificationLink()
+    }
+
     func sceneWillEnterForeground(_ scene: UIScene) {
         // Setting -1 clears the badge without removing delivered notifications.
         UIApplication.shared.applicationIconBadgeNumber = -1
